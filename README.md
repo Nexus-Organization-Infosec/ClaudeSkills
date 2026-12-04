@@ -30,6 +30,7 @@ Heads up: a few skills (`shutdown-when-done`, `control`, `play-sound-when-done`)
 - **control**: A small red STOP button window. Press it and Claude finishes the current task, then stops cleanly, instead of you cutting it off mid action.
 - **pause**: Away mode. While you are gone it only does short safe work and holds the big jobs for later.
 - **continue**: You are back. Runs whatever was held, or picks up where a cutoff left it.
+- **continue-after-reset**: A hard-stop-and-resume rule for long autonomous runs, pairs with work-until-limit. The run may go on to a 90 % hard stop, then it writes a checkpoint, stops spending tokens, and sets a one-shot timer that resumes it with `/continue` after the usage limit resets.
 
 ### Planning and improving
 - **map**: Turn a request into a checklist, then do the work and tick the boxes as it goes.
@@ -84,13 +85,14 @@ Heads up: a few skills (`shutdown-when-done`, `control`, `play-sound-when-done`)
 - **unvibe**: Strip the AI-vibecoded slop look out of a UI and rebuild it as something a real designer would ship. Hunts the tells (harsh gradients, pure-white backgrounds, drop shadows on everything, three-card rows, bento grids, liquid glass, Inter/Geist/Space Grotesque, purple-and-black, emojis, sparkles, fake testimonials, em dashes, checkmark bullets, three pricing tiers) and replaces them with restrained, intentional, human choices.
 - **create-video**: Record and edit a real video end to end. Screen capture, transcribe and plan, FFmpeg cuts, Remotion overlays and motion graphics, music, social reframing, final render. Non-watermarked assets only.
 - **diagram**: Turn an idea, a process, a system or a chunk of code into a clear Mermaid diagram (flowchart, sequence, class, ER, state, gantt, mindmap, C4 sketch) that renders on the first try, saved as a .mmd file.
-- **pixel-relief**: Turn a photo into an animated WebGL pixel-relief hero image: thousands of small square pixels that fly together on load, tilt toward the mouse and lift near the cursor. Comes with a Python converter (photo to an embedded data URL) and a drop-in JS module (`PixelRelief.mount`); works offline and falls back to the plain photo without WebGL.
+- **pixel-relief**: Turn a photo into an animated WebGL pixel-relief hero image: thousands of small square pixels that fly together on load, tilt toward the mouse, lift near the cursor, and a click sends a wave through them. Comes with a Python converter (photo to an embedded data URL) and a drop-in JS module (`PixelRelief.mount`); works offline and falls back to the plain photo without WebGL.
 
 ### Firmware and hardware
 - **port**: Port firmware to another architecture or board as a faithful 1:1 functional copy. Reverse-engineers a provided image (a `.bin`, and/or a vendor download link) with binwalk/Ghidra/strings to recover exactly what it does, then re-implements the same behavior on the target (e.g. Raspberry Pi 5) — same features, screens, protocols, peripherals, and quirks, just rebuilt for the new hardware. Say `port the architecture to rpi5` with a bin in the folder.
 - **pcb-design**: Design a real, orderable PCB: parts from JLCPCB/LCSC stock, a Python KiCad generator for schematic and board, Freerouting with keep-best, DRC/ERC checks, and JLCPCB gerbers, BOM and CPL. Asks its questions first.
 - **3d**: Render PCBs and designs in 3D and design the enclosure in OpenSCAD, fitted to the real board (checked by intersection): render sheets, concept options, a CNC split and STEP export. Asks its questions first.
 - **exploded**: Turn a case's part set (OpenSCAD lid, floor, PCB STL) into an exploded-view animation: a standalone three.js HTML page, an MP4 and a contact sheet.
+- **concept**: Pick a design by looking at it. First one 2D page of numbered variants drawn to scale, with front and edge views. Once a variant is chosen, a rotatable 3D page compares options A-D side by side. Pairs with 3d and exploded.
 - **sick**: Draft a short, professional message to call in sick.
 
 ### Modes and guardrails
@@ -107,6 +109,7 @@ Heads up: a few skills (`shutdown-when-done`, `control`, `play-sound-when-done`)
 - **dont-stop-till-complete**: Do everything the prompt asked, all the way to done, without stopping partway to ask permission for big-but-safe changes. Pairs with just-do-it.
 - **full-speed**: Cut the waste. No padding, no stalling, no needless re-checking, no dragging a quick job across many turns. Shortest correct path to done, without ever cutting the actual work or correctness.
 - **i-have-adhd**: Shape the output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with `/i-have-adhd`; stays on until you say "stop adhd mode".
+- **apprentice**: A roleplay between two Claude sessions. One plays the tasker, who gives a learning task and mostly harsh, dramatic feedback. The other is the apprentice, on a model you pick, who takes the feedback and learns. `/apprentice off` pauses it.
 
 ## Notes
 

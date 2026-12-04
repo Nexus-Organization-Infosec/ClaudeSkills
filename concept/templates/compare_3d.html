@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEDGE-1 Shell Concepts</title>
+<style>
+:root{--bg:#f2f1ed;--ink:#1c1d1f;--muted:#64676c;--card:#fbfaf7;--line:#d6d3cb;--acc:#e5483f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#17181a;--ink:#ebe9e4;--muted:#9b9fa6;--card:#1f2124;--line:#303338}}
+:root[data-theme="dark"]{--bg:#17181a;--ink:#ebe9e4;--muted:#9b9fa6;--card:#1f2124;--line:#303338}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:100vh}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;grid-template-rows:60vh auto;height:auto}}
+#view{position:relative;min-height:340px}
+canvas{display:block;width:100%;height:100%}
+.bar{position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px}
+.bar button{font:600 13px Consolas,monospace;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;padding:6px 10px;cursor:pointer}
+.bar button.on{border-color:var(--acc);color:var(--acc)}
+.bar .sep{width:10px}
+#hint{position:absolute;left:12px;bottom:10px;color:var(--muted);font-size:12.5px}
+aside{border-left:1px solid var(--line);background:var(--card);padding:18px 18px 24px;overflow:auto}
+h1{font:700 20px/1.2 Consolas,monospace;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 14px;font-size:14px}
+.opt{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:10px;cursor:pointer}
+.opt.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.opt h2{font:700 15px Consolas,monospace;margin:0 0 4px}
+.opt p{margin:2px 0;font-size:13.5px}
+.opt .k{color:var(--muted)}
+.prof{display:block;margin:6px 0 2px}
+#err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--muted)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <div id="view">
+    <div class="bar">
+      <button data-f="all" class="on">ALL 4</button><button data-f="A">A</button><button data-f="B">B</button><button data-f="C">C</button><button data-f="D">D</button>
+      <span class="sep"></span>
+      <button data-v="front">front</button><button data-v="back">back</button><button data-v="side" class="on">side (thickness)</button><button data-v="top">top edge</button>
+      <span class="sep"></span>
+      <button id="phone">phone for scale</button>
+    </div>
+    <div id="hint">drag = rotate · right-drag = pan · wheel = zoom</div>
+    <div id="err">Loading models…</div>
+  </div>
+  <aside>
+    <h1>Pick the body shape</h1>
+    <p class="lead">The front is the same on all four (your DECK-MINI layout). What changes is the <b>back and sides</b>, which decides how thick it is and how it sits in your hands. Start with the <b>side</b> view (looking at the right edge, top edge with the antenna on the right), where the differences are easiest to see. Click a card or a letter to look at one up close.</p>
+    <div id="opts"></div>
+  </aside>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+
+const OPTS={
+ A:{name:'A · SLAB',what:'A flat brick, 32 mm thick everywhere.',like:'Like a thick power bank or a Hak5 Pager.',hand:'Your fingers rest on a flat back, so it is fine on a table and OK in the hand.',plus:'Simplest to print and machine; most room inside.',minus:'Chunkiest feel; nothing to hook your fingers on.',prof:'M0 0H60V32H0Z'},
+ B:{name:'B · GRIP',what:'Thinner middle (26 mm) with two rounded bumps on the back, under each thumb.',like:'Like the back of a game controller.',hand:'Your middle fingers wrap around the bumps, so it holds itself and doesn\'t slip.',plus:'Best fit in the hands for long use; a battery pack sits in each bump.',minus:'Rocks a little on a table; harder to machine from alu.',prof:'M0 0H60V26H46Q40 38 30 38Q20 38 14 26H0Z'},
+ C:{name:'C · WEDGE',what:'32 mm at the top edge (network ports) sloping down to 22 mm at the bottom.',like:'Like a doorstop or a tilted keyboard.',hand:'The thin bottom edge sits in your palms; the heavy top leans away from you.',plus:'Looks slimmer; tilts the screen toward you on a desk.',minus:'Less room at the bottom for batteries.',prof:'M0 0H60V22L0 32Z'},
+ D:{name:'D · FRAME',what:'A metal ring around the sides between a dark front and back, with sharp chamfered edges.',like:'Like a phone with an aluminium frame.',hand:'Same 32 mm as A, but the edges are crisp, not round.',plus:'Most premium look; ports are machined in the metal band.',minus:'Needs CNC for the real look (prints in 3 colours).',prof:'M0 0H60V32H0Z'},
+};
+const COL={body:0x26282c,trim:0x16171a,alu:0xb8bbbf,seam:0x4c4e52,metal:0x9ea3aa,gold:0xd4b048,glass:0x0a0b0d,acc:0xe5483f,dark:0x18191c,blue:0x2f63c9,led:0x39d16b,ui:0x2b3540,white:0xf1e9d2};
+const PERS={A:['body','trim','metal','gold'],B:['body','trim','metal','gold'],C:['body','trim','metal','gold'],D:['trim','alu','seam','metal','gold']}, COMMON=['glass','acc','dark','blue','led','ui','white'];
+const SP=235, XS={A:-1.5*SP,B:-0.5*SP,C:0.5*SP,D:1.5*SP};
+
+const view=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+view.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,1,1,6000);
+const ctl=new OrbitControls(cam,renderer.domElement); ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x6b6b70,1.6));
+const k=new THREE.DirectionalLight(0xffffff,2.2); k.position.set(300,500,700); scene.add(k);
+const k2=new THREE.DirectionalLight(0xffffff,1.0); k2.position.set(-500,-200,-400); scene.add(k2);
+const k3=new THREE.DirectionalLight(0xffffff,0.8); k3.position.set(-300,600,200); scene.add(k3);
+
+const groups={};
+const loader=new STLLoader();
+function mat(g){return new THREE.MeshStandardMaterial({color:COL[g],metalness:(g==='alu'||g==='metal'||g==='gold')?0.7:0.05,roughness:(g==='glass')?0.15:(g==='alu'?0.35:0.6),emissive:g==='led'?0x1a7a33:(g==='acc'?0x2a0503:0x000000)});}
+function load(url){return new Promise(r=>loader.load(url,geo=>r(geo),undefined,()=>r(null)));}
+function label(t){const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.font='bold 56px Consolas,monospace';x.fillStyle='#e5483f';x.fillText(t,8,68);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(120,22.5,1);return s;}
+let phone;
+async function build(){
+  const common=await Promise.all(COMMON.map(g=>load(`stl/common_${g}.stl`)));
+  for(const s of 'ABCD'){
+    const G=new THREE.Group(); G.position.x=XS[s];
+    const per=await Promise.all(PERS[s].map(g=>load(`stl/${s}_${g}.stl`)));
+    PERS[s].forEach((g,i)=>{if(per[i])G.add(new THREE.Mesh(per[i],mat(g)));});
+    COMMON.forEach((g,i)=>{if(common[i])G.add(new THREE.Mesh(common[i],mat(g)));});
+    const L=label(OPTS[s].name); L.position.set(10,70,16); G.add(L);
+    scene.add(G); groups[s]=G;
+  }
+  // a 147 x 71 x 8 mm phone for scale, lying next to the row
+  phone=new THREE.Group();
+  const pb=new THREE.Mesh(new THREE.BoxGeometry(147,71,7.8),new THREE.MeshStandardMaterial({color:0x8a8f96,metalness:.5,roughness:.4}));
+  const ps=new THREE.Mesh(new THREE.BoxGeometry(141,65,.4),new THREE.MeshStandardMaterial({color:0x0c0d10,roughness:.2}));ps.position.z=4;
+  phone.add(pb,ps); const pl=label('phone'); pl.position.set(0,52,6); phone.add(pl);
+  phone.position.set(0,-120,4); phone.visible=false; scene.add(phone);
+  document.getElementById('err').style.display='none';
+  setFocus('all'); setView('side');
+}
+let focus='all', vmode='side';
+function setFocus(f){focus=f;for(const s in groups)groups[s].visible=(f==='all'||f===s);
+  document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o.dataset.s===f));
+  phone.position.x = f==='all'?0:XS[f]; setView(vmode);}
+function setView(v){vmode=v;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  // "side + all": line the four up along Y and look from the right edge so every profile shows
+  const row = v==='side'&&focus==='all';
+  let i=0; for(const s of 'ABCD'){const G=groups[s];
+    if(row){G.position.set(0,(i-1.5)*125,0);} else G.position.set(XS[s],0,0);
+    const L=G.children[G.children.length-1]; if(row)L.position.set(0,0,64); else L.position.set(10,70,16); i++;}
+  const cx= row?0:(focus==='all'?0:XS[focus]), span= row?520:(focus==='all'?4*SP:260), d=span/(2*Math.tan(15*Math.PI/180)*Math.min(1,cam.aspect))*1.12;
+  const dirs={front:[0.32,-0.55,1],back:[0.35,0.5,-1],side:[1,0.18,0.55],top:[0.15,1,0.45]};
+  let [x,y,z]=dirs[v]; if(row){x=1;y=0;z=0.04;}
+  const n=Math.hypot(x,y,z); ctl.target.set(cx,0,16);
+  cam.position.set(cx+x/n*d,y/n*d,16+z/n*d); cam.up.set(0,0,1);
+  if(phone){phone.position.set(row?0:(focus==='all'?0:XS[focus]), row?-260:-120, 4);}
+  ctl.update();}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setFocus(b.dataset.f));
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+document.getElementById('phone').onclick=e=>{phone.visible=!phone.visible;e.target.classList.toggle('on',phone.visible);};
+// side panel
+document.getElementById('opts').innerHTML=Object.entries(OPTS).map(([s,o])=>`<div class="opt" data-s="${s}"><h2>${o.name}</h2>
+<svg class="prof" viewBox="-14 -9 90 58" width="190" height="122"><text x="30" y="-3" font-size="4.6" fill="currentColor" text-anchor="middle">front (screen)</text><path d="${o.prof}" transform="translate(60 0) scale(-1 1)" fill="#26282c" stroke="#e5483f" stroke-width=".6"/><text x="30" y="46" font-size="4.6" fill="currentColor" text-anchor="middle">back (your fingers)</text><text x="-2" y="18" font-size="4.2" fill="currentColor" text-anchor="end">bottom</text><text x="62" y="18" font-size="4.2" fill="currentColor">top</text></svg>
+<p>${o.what}</p><p><span class="k">Feels like:</span> ${o.like}</p><p><span class="k">In the hand:</span> ${o.hand}</p><p><span class="k">Good:</span> ${o.plus}</p><p><span class="k">Bad:</span> ${o.minus}</p></div>`).join('');
+document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>setFocus(o.dataset.s));
+function resize(){const r=view.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+(function loop(){requestAnimationFrame(loop);ctl.update();renderer.render(scene,cam);})();
+document.getElementById('err').style.display='flex';
+build();
+</script>
+</body>
+</html>

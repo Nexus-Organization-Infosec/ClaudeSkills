@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEDGE-1 Look Variants</title>
+<style>
+:root{
+  --paper:#f3f2ee; --grid:#e2e0d9; --ink:#1c1d1f; --muted:#66696e; --card:#fbfaf7; --line:#d5d2ca;
+  --pick:#ff7a1a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --paper:#16171a; --grid:#1f2124; --ink:#e9e7e2; --muted:#9a9ea5; --card:#1c1e21; --line:#2e3135; }
+}
+:root[data-theme="dark"]{ --paper:#16171a; --grid:#1f2124; --ink:#e9e7e2; --muted:#9a9ea5; --card:#1c1e21; --line:#2e3135; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:20px 20px;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header,main,footer{max-width:1440px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+h1{font:700 28px/1.15 "Segoe UI",system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 14px;max-width:900px}
+.spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 22px;
+  font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin-bottom:12px}
+.spec b{font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;margin:10px 0 4px}
+.ctl label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.ctl select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,640px),1fr));gap:16px;padding-top:10px;padding-bottom:90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px 14px;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--muted)}
+.card.sel{border-color:var(--pick);box-shadow:0 0 0 2px var(--pick) inset}
+.hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font:700 40px/1 Consolas,"Cascadia Mono",monospace;min-width:52px}
+.name{font:700 18px/1.2 Consolas,"Cascadia Mono",monospace;letter-spacing:.02em}
+.tag{color:var(--muted);font-size:14px}
+.dims{margin-left:auto;font:13px Consolas,monospace;color:var(--muted)}
+svg.v{width:100%;height:auto;display:block;margin:6px 0 4px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;font-size:13.5px}
+.notes p{margin:2px 0}
+.notes .k{color:var(--muted)}
+@media (max-width:640px){.notes{grid-template-columns:1fr}.num{font-size:32px}}
+.ov-hands,.ov-ref{display:none}
+body.hands .ov-hands{display:inline}
+body.ref .ov-ref{display:inline}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);
+  padding:10px 16px;font-size:15px;display:flex;justify-content:center;gap:10px}
+.bar b{color:var(--pick);font-size:18px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="0.9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+<header>
+  <h1>WEDGE-1 · 10 look variants</h1>
+  <p class="sub">Front view to scale, with the top edge above it and the left and right edges beside it. All ten carry the same hardware, so only the shell, the control layout and the hand feel change. Click a card to mark it, then tell Claude the number.</p>
+  <div class="spec">
+    <div><b>Core</b> RK3576 SoM + 8 GB (same SoC family as Flipper One) · RP2350 co-MCU</div>
+    <div><b>Firmware</b> own GUI wrapper on Debian; Flipper OS / FlipCTL apps runnable</div>
+    <div><b>Network</b> 2× GbE RJ45 on the top edge · USB↔LAN bridge / MITM · web UI</div>
+    <div><b>USB / video</b> 2× USB-A · 2× USB-C (1× PD in) · HDMI</div>
+    <div><b>RF</b> SDR 1 MHz–6 GHz (SMA) · CC1101 300–928 MHz · LoRa 868 (SMA)</div>
+    <div><b>Add-ons</b> M.2 Key-B 2242/3042/3052 bay · Flipper Zero 18-pin GPIO · magnetic pogo bus</div>
+    <div><b>Controls</b> Hall-effect stick with magnetic caps · LED-ring touchpad · rotary knob</div>
+    <div><b>Also</b> touchscreen · haptics (LRA) · battery LEDs · fan + heatsink</div>
+    <div><b>Service</b> screw-only assembly · battery swaps behind a screwed door</div>
+  </div>
+  <div class="ctl">
+    <label><input type="checkbox" id="cbH"> thumb reach</label>
+    <label>size reference
+      <select id="ref">
+        <option value="none">none</option>
+        <option value="card">credit card 86×54</option>
+        <option value="pager">Hak5 Pager 87×62</option>
+        <option value="f1">Flipper One 155×67</option>
+      </select></label>
+    <span style="color:var(--muted)">grey grid = 20 px · scale bar under each view = 50 mm</span>
+  </div>
+</header>
+<main><div class="grid" id="grid"></div></main>
+<div class="bar" id="bar">Click a variant to mark your pick.</div>
+
+<script>
+// ---------- helpers (all units mm) ----------
+const f = n => (+n).toFixed(2).replace(/\.?0+$/,'');
+const rrPath=(x,y,w,h,r)=>`M${f(x+r)} ${f(y)}H${f(x+w-r)}A${r} ${r} 0 0 1 ${f(x+w)} ${f(y+r)}V${f(y+h-r)}A${r} ${r} 0 0 1 ${f(x+w-r)} ${f(y+h)}H${f(x+r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y+h-r)}V${f(y+r)}A${r} ${r} 0 0 1 ${f(x+r)} ${f(y)}Z`;
+const T=(x,y,s,size=2.4,anchor='middle',fill='#8e939a',w=400)=>`<text x="${f(x)}" y="${f(y)}" font-size="${size}" text-anchor="${anchor}" fill="${fill}" font-family="Consolas,'Cascadia Mono',monospace" font-weight="${w}">${s}</text>`;
+
+// ---------- front-view parts ----------
+function screen(x,y,w,h,acc){
+  let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.5" fill="#0a0b0d" stroke="#000" stroke-width=".4"/>`;
+  const ix=x+2.6, iy=y+2.6, iw=w-5.2, ih=h-5.2;
+  s+=`<rect x="${f(ix)}" y="${f(iy)}" width="${f(iw)}" height="${f(ih)}" fill="#10151b"/>`;
+  const sh=Math.min(ih,iw)*0.11;
+  s+=T(ix+1.5,iy+sh*0.78,'WEDGE',sh*0.72,'start','#9aa3ad',700);
+  s+=`<rect x="${f(ix+iw-6.5)}" y="${f(iy+sh*0.2)}" width="4.6" height="${f(sh*0.62)}" rx=".4" fill="none" stroke="#9aa3ad" stroke-width=".35"/><rect x="${f(ix+iw-6)}" y="${f(iy+sh*0.32)}" width="3.1" height="${f(sh*0.38)}" fill="#39d16b"/>`;
+  s+=`<line x1="${f(ix)}" y1="${f(iy+sh+.5)}" x2="${f(ix+iw)}" y2="${f(iy+sh+.5)}" stroke="#222a33" stroke-width=".3"/>`;
+  const land=iw>ih;
+  const rows=['NET · BRIDGE','SUB-GHZ','SDR 1M–6G','LORA 868','MODULES'];
+  const lx=ix+1, lw=land?iw*0.55:iw-2, top=iy+sh+1.6, areaH=land?ih-sh-2.6:(ih-sh)*0.5, rh=areaH/rows.length;
+  rows.forEach((r,i)=>{
+    const ry=top+i*rh;
+    if(i===0) s+=`<rect x="${f(lx)}" y="${f(ry+rh*0.08)}" width="${f(lw)}" height="${f(rh*0.84)}" rx="${f(rh*0.2)}" fill="${acc}"/>`;
+    s+=`<rect x="${f(lx+1.2)}" y="${f(ry+rh*0.3)}" width="${f(rh*0.4)}" height="${f(rh*0.4)}" rx=".3" fill="${i===0?'#10151b':'#3a4652'}"/>`;
+    s+=T(lx+1.2+rh*0.65,ry+rh*0.66,r,rh*0.42,'start',i===0?'#10151b':'#c9d1d9',i===0?700:400);
+  });
+  // spectrum
+  const sx=land?ix+lw+3:ix+1.5, sw=land?iw-lw-4.5:iw-3, sy=land?top+1:top+areaH+2, shh=land?areaH-2:ih-sh-areaH-5;
+  s+=`<rect x="${f(sx)}" y="${f(sy)}" width="${f(sw)}" height="${f(shh)}" fill="#0c1116" stroke="#1f2730" stroke-width=".3"/>`;
+  let pts=[];
+  for(let i=0;i<=60;i++){
+    const t=i/60, v=0.18+0.10*Math.sin(t*37)+0.06*Math.sin(t*91+1)+0.55*Math.exp(-Math.pow((t-0.62)/0.035,2))+0.28*Math.exp(-Math.pow((t-0.25)/0.05,2));
+    pts.push(`${f(sx+t*sw)},${f(sy+shh-Math.min(0.95,v)*shh)}`);
+  }
+  s+=`<polygon points="${f(sx)},${f(sy+shh)} ${pts.join(' ')} ${f(sx+sw)},${f(sy+shh)}" fill="${acc}" opacity=".22"/>`;
+  s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${acc}" stroke-width=".45"/>`;
+  return s;
+}
+function stick(cx,cy){
+  let s=`<circle cx="${cx}" cy="${cy}" r="13.6" fill="#0e0f11"/><circle cx="${cx}" cy="${cy}" r="12.3" fill="#1a1b1e" stroke="#2c2e32" stroke-width=".4"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="9.8" fill="#26272b" stroke="#aab0b8" stroke-width=".9"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="7.4" fill="#1d1e22"/>`;
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2;s+=`<circle cx="${f(cx+Math.cos(a)*8.55)}" cy="${f(cy+Math.sin(a)*8.55)}" r=".42" fill="#4a4d53"/>`;}
+  return s;
+}
+function pad(cx,cy,r,ring){
+  return `<circle cx="${cx}" cy="${cy}" r="${r+2.8}" fill="#0e0f11"/>`+
+   `<circle cx="${cx}" cy="${cy}" r="${r+1.6}" fill="none" stroke="${ring}" stroke-width="1.5" filter="url(#glow)"/>`+
+   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#1f2125" stroke="#30333a" stroke-width=".4"/>`+
+   `<circle cx="${cx}" cy="${cy}" r="${f(r*0.64)}" fill="none" stroke="#292c31" stroke-width=".35"/>`+
+   `<circle cx="${cx}" cy="${cy}" r="${f(r*0.3)}" fill="none" stroke="#292c31" stroke-width=".35"/>`;
+}
+function knob(cx,cy,r,acc){
+  let s=`<circle cx="${cx}" cy="${cy}" r="${r+1.3}" fill="#0d0e10"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${acc}"/>`;
+  for(let i=0;i<44;i++){const a=i/44*Math.PI*2;s+=`<line x1="${f(cx+Math.cos(a)*(r-1.7))}" y1="${f(cy+Math.sin(a)*(r-1.7))}" x2="${f(cx+Math.cos(a)*r)}" y2="${f(cy+Math.sin(a)*r)}" stroke="#000" stroke-opacity=".35" stroke-width=".45"/>`;}
+  s+=`<circle cx="${cx}" cy="${cy}" r="${f(r*0.66)}" fill="#000" fill-opacity=".14" stroke="#fff" stroke-opacity=".25" stroke-width=".3"/>`;
+  s+=`<line x1="${cx}" y1="${f(cy-r*0.15)}" x2="${cx}" y2="${f(cy-r*0.56)}" stroke="#fff" stroke-width=".9" stroke-linecap="round"/>`;
+  return s;
+}
+function btns(x0,y,dx,labels,lab){
+  return labels.map((l,i)=>{const cx=x0+i*dx;return `<rect x="${f(cx-5)}" y="${f(y-2.5)}" width="10" height="5" rx="2.5" fill="#17181b" stroke="#3a3c41" stroke-width=".35"/>`+T(cx,y+5.9,l,2,'middle',lab);}).join('');
+}
+function cbtn(cx,cy,r,l,lab){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#17181b" stroke="#3a3c41" stroke-width=".35"/>`+(l?T(cx,cy+r+2.9,l,2,'middle',lab):'');}
+function bat(x0,y,dx){let s='';for(let i=0;i<4;i++){const on=i<3;s+=`<circle cx="${f(x0+i*dx)}" cy="${y}" r=".95" fill="${on?'#39d16b':'#24302a'}" ${on?'filter="url(#glow)"':''}/>`;}return s;}
+function batBar(x0,y,dx){let s='';for(let i=0;i<4;i++){const on=i<3;s+=`<rect x="${f(x0+i*dx)}" y="${y}" width="${f(dx-1.2)}" height="1.8" rx=".4" fill="${on?'#39d16b':'#24302a'}"/>`;}return s;}
+function screw(x,y){const p=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2;p.push(`${f(x+Math.cos(a)*.8)},${f(y+Math.sin(a)*.8)}`);}
+  return `<circle cx="${x}" cy="${y}" r="1.75" fill="#8d9198" stroke="#55585e" stroke-width=".3"/><polygon points="${p.join(' ')}" fill="#33363b"/>`;}
+function grille(x,y,w,h){let s='';for(let yy=y+1;yy<y+h;yy+=2)for(let xx=x+1;xx<x+w;xx+=2)s+=`<circle cx="${f(xx)}" cy="${f(yy)}" r=".45" fill="#0c0d0f"/>`;return s;}
+function slots(x,y,w,h,acc){let s='';for(let yy=y;yy<y+h;yy+=2.6)s+=`<rect x="${x}" y="${f(yy)}" width="${w}" height="1.3" rx=".65" fill="#0b0c0d"/>`;return s;}
+function fan(cx,cy,r,acc){
+  let s=`<circle cx="${cx}" cy="${cy}" r="${r+1}" fill="#0b0c0d"/>`;
+  for(let i=0;i<7;i++){const a=i/7*Math.PI*2, b=a+0.7;
+    s+=`<path d="M${f(cx+Math.cos(a)*r*.3)} ${f(cy+Math.sin(a)*r*.3)} Q${f(cx+Math.cos(a+.2)*r*.8)} ${f(cy+Math.sin(a+.2)*r*.8)} ${f(cx+Math.cos(b)*r*.95)} ${f(cy+Math.sin(b)*r*.95)} L${f(cx+Math.cos(b-.35)*r*.95)} ${f(cy+Math.sin(b-.35)*r*.95)} Q${f(cx+Math.cos(a-.1)*r*.6)} ${f(cy+Math.sin(a-.1)*r*.6)} ${f(cx+Math.cos(a-.3)*r*.3)} ${f(cy+Math.sin(a-.3)*r*.3)}Z" fill="#2a2d32"/>`;}
+  s+=`<circle cx="${cx}" cy="${cy}" r="${f(r*.3)}" fill="#1c1e22" stroke="${acc}" stroke-width=".6"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${f(r*.62)}" fill="none" stroke="#3a3d42" stroke-width=".9"/><circle cx="${cx}" cy="${cy}" r="${f(r*.92)}" fill="none" stroke="#3a3d42" stroke-width=".9"/>`;
+  for(let i=0;i<4;i++){const a=i/4*Math.PI*2+Math.PI/4;s+=`<line x1="${f(cx+Math.cos(a)*r*.3)}" y1="${f(cy+Math.sin(a)*r*.3)}" x2="${f(cx+Math.cos(a)*r)}" y2="${f(cy+Math.sin(a)*r)}" stroke="#3a3d42" stroke-width=".9"/>`;}
+  return s;
+}
+// parts that sit behind the body outline (protruding)
+function wheelFront(x,y,r,side,acc){ // thumbwheel protruding beyond a side edge
+  const cx= side==='L'? x+ r-4.5 : x- r+4.5; let s=`<circle cx="${f(cx)}" cy="${y}" r="${r}" fill="${acc}" stroke="#0d0e10" stroke-width=".5"/>`;
+  for(let i=0;i<36;i++){const a=i/36*Math.PI*2;s+=`<line x1="${f(cx+Math.cos(a)*(r-1.4))}" y1="${f(y+Math.sin(a)*(r-1.4))}" x2="${f(cx+Math.cos(a)*r)}" y2="${f(y+Math.sin(a)*r)}" stroke="#000" stroke-opacity=".35" stroke-width=".4"/>`;}
+  return s;
+}
+function knobSide(x0,x1,h,acc){ // a top-mounted knob seen from the front
+  let s=`<rect x="${x0}" y="${-h}" width="${x1-x0}" height="${h+1}" rx="1.2" fill="${acc}" stroke="#0d0e10" stroke-width=".4"/>`;
+  for(let x=x0+1.2;x<x1-0.6;x+=1.4)s+=`<line x1="${f(x)}" y1="${-h+1}" x2="${f(x)}" y2="0" stroke="#000" stroke-opacity=".3" stroke-width=".45"/>`;
+  return s;
+}
+function antenna(x,h){return `<rect x="${x-4}" y="-6" width="8" height="7" fill="#c7a44a" stroke="#7d6420" stroke-width=".3"/><rect x="${x-3.2}" y="${-h}" width="6.4" height="${h-5}" rx="3.2" fill="#18191b" stroke="#000" stroke-width=".4"/>`;}
+
+// ---------- edge-view ports, local coords (u along edge, z = depth from front face) ----------
+const PT={
+  rj45:(u,z)=>{let s=`<rect x="${f(u-8)}" y="${f(z-6.75)}" width="16" height="13.5" rx=".6" fill="#0b0b0c" stroke="#5b5e63" stroke-width=".35"/><rect x="${f(u-3)}" y="${f(z+4.1)}" width="6" height="2.65" fill="#1c1d1f"/>`;for(let i=0;i<8;i++)s+=`<rect x="${f(u-4.9+i*1.4)}" y="${f(z-6)}" width=".6" height="2.2" fill="#c9a94a"/>`;return s;},
+  usba:(u,z)=>`<rect x="${f(u-6.6)}" y="${f(z-2.9)}" width="13.2" height="5.8" rx=".4" fill="#0b0b0c" stroke="#6a6d72" stroke-width=".35"/><rect x="${f(u-5.6)}" y="${f(z-.4)}" width="11.2" height="1.8" fill="#2f63c9"/>`,
+  usbc:(u,z)=>`<rect x="${f(u-4.5)}" y="${f(z-1.7)}" width="9" height="3.4" rx="1.7" fill="#0b0b0c" stroke="#7a7d82" stroke-width=".35"/><rect x="${f(u-3)}" y="${f(z-.35)}" width="6" height=".7" fill="#44474c"/>`,
+  hdmi:(u,z)=>`<path d="M${f(u-7.5)} ${f(z-2.75)}H${f(u+7.5)}V${f(z+.9)}L${f(u+5.5)} ${f(z+2.75)}H${f(u-5.5)}L${f(u-7.5)} ${f(z+.9)}Z" fill="#0b0b0c" stroke="#6a6d72" stroke-width=".35"/><rect x="${f(u-5.6)}" y="${f(z-.5)}" width="11.2" height="1" fill="#44474c"/>`,
+  sma:(u,z)=>{const p=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2;p.push(`${f(u+Math.cos(a)*4.4)},${f(z+Math.sin(a)*4.4)}`);}return `<polygon points="${p.join(' ')}" fill="#c7a44a" stroke="#7d6420" stroke-width=".3"/><circle cx="${f(u)}" cy="${f(z)}" r="3.1" fill="#d9be6c"/><circle cx="${f(u)}" cy="${f(z)}" r="1.9" fill="#f1e9d2"/><circle cx="${f(u)}" cy="${f(z)}" r=".5" fill="#a8892f"/>`;},
+  gpio:(u,z,o)=>{const n=(o&&o.n)||18, w=n*2.54+1.6;let s=`<rect x="${f(u-w/2)}" y="${f(z-1.6)}" width="${f(w)}" height="3.2" rx=".4" fill="#0b0b0c"/>`;for(let i=0;i<n;i++)s+=`<circle cx="${f(u-n*1.27+1.27+i*2.54)}" cy="${f(z)}" r=".48" fill="#d4b048"/>`;return s;},
+  sd:(u,z)=>`<rect x="${f(u-6)}" y="${f(z-.8)}" width="12" height="1.6" rx=".3" fill="#0b0b0c"/>`,
+  audio:(u,z)=>`<circle cx="${f(u)}" cy="${f(z)}" r="2.3" fill="#0b0b0c" stroke="#7a7d82" stroke-width=".35"/>`,
+  vent:(u,z,o)=>{let s='';const h=o.h||10;for(let x=u;x<=o.u1;x+=2.6)s+=`<rect x="${f(x-.6)}" y="${f(z-h/2)}" width="1.2" height="${h}" rx=".6" fill="#0b0b0c"/>`;return s;},
+  knob:(u,z,o,acc)=>{const r=o.r||11;let s=`<circle cx="${f(u)}" cy="${f(z)}" r="${r}" fill="${acc}" stroke="#0d0e10" stroke-width=".4"/>`;for(let i=0;i<36;i++){const a=i/36*Math.PI*2;s+=`<line x1="${f(u+Math.cos(a)*(r-1.5))}" y1="${f(z+Math.sin(a)*(r-1.5))}" x2="${f(u+Math.cos(a)*r)}" y2="${f(z+Math.sin(a)*r)}" stroke="#000" stroke-opacity=".35" stroke-width=".4"/>`;}return s+`<circle cx="${f(u)}" cy="${f(z)}" r="${f(r*.62)}" fill="#000" fill-opacity=".14"/>`;},
+  btn:(u,z,o,acc)=>{const L=o.len||18;return `<rect x="${f(u-L/2)}" y="${f(z-2.6)}" width="${L}" height="5.2" rx="2.6" fill="${acc}" stroke="#0d0e10" stroke-width=".35"/>`;},
+  wheel:(u,z,o,acc)=>{const r=o.r||10, L=r*1.7;let s=`<rect x="${f(u-L/2)}" y="${f(z-4)}" width="${f(L)}" height="8" rx="1" fill="${acc}" stroke="#0d0e10" stroke-width=".35"/>`;for(let x=u-L/2+1;x<u+L/2;x+=1.3)s+=`<line x1="${f(x)}" y1="${f(z-4)}" x2="${f(x)}" y2="${f(z+4)}" stroke="#000" stroke-opacity=".3" stroke-width=".4"/>`;return s;},
+  leds:(u,z)=>{let s='';for(let i=0;i<4;i++)s+=`<circle cx="${f(u-4.5+i*3)}" cy="${f(z)}" r=".9" fill="${i<3?'#39d16b':'#24302a'}"/>`;return s;},
+  pogo:(u,z,o)=>{let s='';const n=o.n||8;for(let i=0;i<n;i++)s+=`<circle cx="${f(u-(n-1)*1.25+i*2.5)}" cy="${f(z)}" r=".75" fill="#d4b048" stroke="#7d6420" stroke-width=".2"/>`;return s;},
+};
+const PLABEL={rj45:'ETH',usba:'USB-A',usbc:'USB-C',hdmi:'HDMI',sma:'SMA',gpio:'GPIO',sd:'µSD',audio:'3.5',vent:'vent',knob:'knob',btn:'',wheel:'wheel',leds:'BAT',pogo:'pogo'};
+
+// ---------- variants ----------
+const V=[
+{ n:1, name:'PAGER', tag:'Hak5 Pager grown up: screen top-left, right-hand column for knob and pad', W:150,H:96,D:30, r:10,
+  col:{body:'#2f3136',trim:'#191a1d',acc:'#ff7a1a',lab:'#8e939a'}, bumpers:20, hold:'two',
+  front:[['screen',10,10,92,54],['knob',126,25,12],['bat',120,44,4],['pad',126,69,14],['stick',25,81],['btns',48,81,13,['ESC','VIEW','EDIT','RUN']],
+    ['screw',7,7],['screw',143,7],['screw',7,89],['screw',143,89]],
+  top:[['sma',12,'SDR'],['rj45',34,'ETH0'],['rj45',54,'ETH1'],['gpio',92,'GPIO-F0'],['sma',138,'SUB/LORA']],
+  left:[['usba',26,'USB-A'],['usba',44,'USB-A'],['sd',62,'µSD'],['vent',70,'intake',{u1:88}]],
+  right:[['usbc',20,'C · PD'],['usbc',32,'USB-C'],['hdmi',48,'HDMI'],['audio',62,'3.5'],['vent',70,'exhaust',{u1:88}]],
+  notes:{Hold:'two thumbs, stick under left, pad + knob under right',Feel:'compact brick, closest to the Pager',Plus:'smallest footprint that fits 2× RJ45',Minus:'stick sits low, screen only 4"'} },
+{ n:2, name:'DECK-MINI', tag:'Stick left and pad right of a centred screen (Steam-Deck logic, pocket size)', W:196,H:86,D:32, r:22,
+  col:{body:'#26282c',trim:'#16171a',acc:'#e5483f',lab:'#8e939a'}, hold:'two',
+  front:[['screen',50,9,96,54],['stick',27,34],['cbtn',20,66,3.6,'BK'],['cbtn',34,66,3.6,'MN'],['pad',169,36,14],['knob',169,68.5,9.5],
+    ['btns',74,73,12,['ESC','VIEW','HOME','EDIT','RUN']],['bat',92,81.5,4]],
+  top:[['sma',16,'SDR'],['rj45',62,'ETH0'],['rj45',82,'ETH1'],['gpio',125,'GPIO-F0'],['vent',152,'exh',{u1:170,h:12}],['sma',182,'SUB/LORA']],
+  left:[['usba',28,'USB-A'],['usba',46,'USB-A'],['sd',62,'µSD']],
+  right:[['usbc',24,'C · PD'],['usbc',36,'USB-C'],['hdmi',52,'HDMI'],['audio',65,'3.5']],
+  notes:{Hold:'two thumbs at mid-height, natural gamepad reach',Feel:'wide and flat, rests on the fingers',Plus:'best thumb ergonomics, big screen',Minus:'widest (196 mm), not pocketable'} },
+{ n:3, name:'WALKIE', tag:'Portrait field radio: knob and SDR antenna on top, one-hand use', W:84,H:168,D:32, r:12, gapTop:36,
+  col:{body:'#2d2f33',trim:'#17181b',acc:'#f2c200',lab:'#8e939a'}, hold:'one',
+  behind:[['knobSide',6,28,9],['antenna',74,30]],
+  front:[['grille',14,7,56,10],['screen',12,21,60,86],['btns',18,116,16,['ESC','VIEW','EDIT','RUN']],['stick',22,140],['pad',62,140,12.5],['bat',36,161,4],
+    ['screw',6.5,6.5],['screw',77.5,6.5],['screw',6.5,161.5],['screw',77.5,161.5]],
+  top:[['knob',17,'KNOB',{r:11}],['rj45',38,'ETH0'],['rj45',56,'ETH1'],['sma',74,'SDR']],
+  left:[['btn',60,'PTT',{len:24}],['usba',104,'USB-A'],['usba',122,'USB-A'],['sma',148,'SUB/LORA']],
+  right:[['usbc',36,'C · PD'],['usbc',48,'USB-C'],['hdmi',64,'HDMI'],['sd',82,'µSD'],['vent',100,'exhaust',{u1:150}]],
+  notes:{Hold:'one hand like a radio, thumb on stick/pad',Feel:'tall, antenna-forward, very "field gear"',Plus:'one-handed, antenna out of the hand',Minus:'GPIO moves to the bottom edge, smaller screen width'} },
+{ n:4, name:'FIELD', tag:'Rugged: rubber frame, 8 exposed screws, big knob, sealed port flaps', W:168,H:112,D:36, r:8,
+  col:{body:'#3a3e33',trim:'#121314',acc:'#ff5f00',lab:'#9aa08e'}, frame:6, hold:'two',
+  front:[['screen',14,14,98,58],['knob',140,34,14],['pad',140,77,15],['stick',32,90],['btns',58,90,14,['ESC','VIEW','EDIT','RUN']],['batBar',131,100,6],
+    ['screw',3,3],['screw',165,3],['screw',3,109],['screw',165,109],['screw',84,3],['screw',84,109],['screw',3,56],['screw',165,56]],
+  top:[['sma',14,'SDR'],['rj45',40,'ETH0'],['rj45',60,'ETH1'],['gpio',104,'GPIO-F0'],['sma',154,'SUB/LORA']],
+  left:[['usba',34,'USB-A'],['usba',52,'USB-A'],['sd',72,'µSD'],['vent',84,'intake',{u1:104}]],
+  right:[['usbc',28,'C · PD'],['usbc',40,'USB-C'],['hdmi',56,'HDMI'],['audio',72,'3.5'],['vent',84,'exhaust',{u1:104}]],
+  notes:{Hold:'two hands, gloves OK (big knob, big pad)',Feel:'heavy-duty, drop-proof',Plus:'toughest, screws are part of the look',Minus:'thickest (36 mm) and heaviest'} },
+{ n:5, name:'GRIP', tag:'Controller body with grips; the 18650 cells live in the grips (tool-free swap)', W:206,H:104,D:34,
+  path:'M40 0H166Q190 0 198 20L206 70Q210 100 186 104Q168 106 156 88L148 76H58L50 88Q38 106 20 104Q-4 100 0 70L8 20Q16 0 40 0Z',
+  col:{body:'#26292b',trim:'#151617',acc:'#3fbf6a',lab:'#8e939a'}, hold:'grip',
+  front:[['screen',61,8,84,50],['stick',35,34],['pad',171,34,14],['knob',172,70,9],['cbtn',28,68,3.6,'BK'],['cbtn',42,68,3.6,'MN'],
+    ['btns',81,65,11,['ESC','VIEW','HOME','EDIT','RUN']],['bat',97,73.5,4]],
+  top:[['sma',34,'SDR'],['rj45',80,'ETH0'],['rj45',100,'ETH1'],['gpio',140,'GPIO-F0'],['sma',186,'SUB/LORA']],
+  left:[['usba',24,'USB-A'],['usba',42,'USB-A'],['sd',58,'µSD']],
+  right:[['usbc',22,'C · PD'],['usbc',34,'USB-C'],['hdmi',50,'HDMI'],['audio',64,'3.5']],
+  notes:{Hold:'real grips, fingers wrap behind',Feel:'gamepad, best for long sessions',Plus:'2× 18650 in grips = biggest, cheapest serviceable battery',Minus:'largest outline, bag-only'} },
+{ n:6, name:'PEBBLE', tag:'Light body with a rounded left end; thumbwheel on the left edge, controls on the right', W:158,H:90,D:30,
+  path:'M34 0H146Q158 0 158 12V78Q158 90 146 90H34A34 34 0 0 1 0 56V34A34 34 0 0 1 34 0Z',
+  col:{body:'#e6e4df',trim:'#c9c6be',acc:'#ff7d17',lab:'#6b6e73'}, hold:'two',
+  behind:[['wheel',0,45,11,'L']],
+  front:[['screen',18,13,84,52],['stick',132,26],['pad',132,64,14],['btns',34,77,14,['ESC','VIEW','EDIT','RUN']],['bat',90,77,4]],
+  top:[['sma',20,'SDR'],['rj45',44,'ETH0'],['rj45',64,'ETH1'],['gpio',104,'GPIO-F0'],['sma',144,'SUB/LORA']],
+  left:[['wheel',45,'wheel',{r:11}]],
+  right:[['usba',22,'USB-A'],['usba',40,'USB-A'],['usbc',56,'C · PD'],['usbc',67,'USB-C']],
+  notes:{Hold:'left thumb rolls the wheel, right thumb on stick/pad',Feel:'friendly consumer gadget',Plus:'light colour, one-hand-ish',Minus:'HDMI, 2nd USB-C and µSD move to the bottom edge'} },
+{ n:7, name:'FACET', tag:'Industrial angular: chamfered octagon, exposed fan, engraved labels', W:172,H:96,D:30,
+  path:'M14 0H158L172 14V82L158 96H14L0 82V14Z',
+  col:{body:'#2b2d2f',trim:'#1a1b1c',acc:'#b8e62a',lab:'#8b9080'}, facet:true, hold:'two',
+  front:[['screen',44,10,84,52],['stick',22,38],['pad',150,38,13],['knob',24,74,9],['fan',149,75,12],['btns',58,72,14,['ESC','VIEW','HOME','EDIT','RUN']],
+    ['bat',80,84,4],['text',86,92,'WEDGE-1 // NET · RF · SDR',2.2],['screw',16,6],['screw',156,6],['screw',16,90],['screw',156,90]],
+  top:[['sma',22,'SDR'],['rj45',60,'ETH0'],['rj45',80,'ETH1'],['gpio',120,'GPIO-F0'],['sma',156,'SUB/LORA']],
+  left:[['usba',30,'USB-A'],['usba',48,'USB-A'],['sd',66,'µSD']],
+  right:[['usbc',26,'C · PD'],['usbc',38,'USB-C'],['hdmi',54,'HDMI'],['vent',64,'exhaust',{u1:84}]],
+  notes:{Hold:'two thumbs, knob under left thumb, fan below right',Feel:'cyberdeck, machined-alu look',Plus:'perfect for CNC flats + chamfers',Minus:'fan on the front gets covered by the palm in some grips'} },
+{ n:8, name:'SLATE', tag:'Rounded minimal: soft slab, hidden screws, one orange knob, light bar', W:160,H:86,D:26, r:26,
+  col:{body:'#1d1e20',trim:'#1d1e20',acc:'#ff5a1f',lab:'#6f7379'}, hold:'two', ring:'#5a5d63',
+  front:[['screen',38,9,84,50],['stick',20,40],['pad',140,40,12],['knob',140,71,8],['cbtn',62,69,1.6,''],['cbtn',74,69,1.6,''],['cbtn',86,69,1.6,''],['cbtn',98,69,1.6,''],['lightbar',66,76,28]],
+  top:[['sma',22,'SDR'],['rj45',54,'ETH0'],['rj45',74,'ETH1'],['gpio',112,'GPIO-F0'],['sma',146,'SUB/LORA']],
+  left:[['usba',31,'USB-A'],['usba',48,'USB-A']],
+  right:[['usbc',29,'C · PD'],['usbc',39,'USB-C'],['hdmi',52,'HDMI']],
+  notes:{Hold:'two thumbs, everything flush',Feel:'premium phone-like slab',Plus:'thinnest (26 mm), cleanest look',Minus:'least grip, ports crowd the straight edges'} },
+{ n:9, name:'SPINE', tag:'Thin body plus a thick I/O spine along the top that carries ports, fan and handle', W:176,H:100,D:34, r:10, spine:26,
+  side:'M0 0H30Q34 0 34 4V22L18 32V96Q18 100 14 100H0Z',
+  col:{body:'#25272a',trim:'#17181a',acc:'#3d7eff',lab:'#8e939a'}, hold:'two',
+  front:[['slots',12,6,52,15],['batBar',84,12,5],['knob',154,13,9],['screen',40,32,96,58],['stick',21,62],['pad',155,62,13],
+    ['cbtn',14,88,3.6,'BK'],['cbtn',28,88,3.6,'MN'],['cbtn',148,88,3.6,'ESC'],['cbtn',162,88,3.6,'RUN'],['screw',6,94],['screw',170,94]],
+  top:[['sma',10,'SDR'],['rj45',30,'ETH0'],['rj45',48,'ETH1'],['usba',68,'USB-A'],['usba',84,'USB-A'],['hdmi',102,'HDMI'],['vent',118,'fan',{u1:150,h:12}],['sma',164,'SUB/LORA'],
+       ['gpio',60,'',{z:28}]],
+  left:[['usbc',13,'C · PD',{z:17}],['sd',60,'µSD',{z:9}]],
+  right:[['usbc',13,'USB-C',{z:17}],['audio',60,'3.5',{z:9}]],
+  notes:{Hold:'two thumbs, spine rests on the index fingers like a handle',Feel:'pro tool, all cables leave from the top',Plus:'body only 18 mm, every big port on one edge',Minus:'spine is 34 mm, top-heavy'} },
+{ n:10, name:'MODULAR', tag:'Slab with a magnetic add-on pack on the back (pogo bus) and a right-side wheel', W:166,H:94,D:24, r:14, sideW:36,
+  side:'M0 0H24V14H36V80H24V94H0Z',
+  col:{body:'#2a2c30',trim:'#18191c',acc:'#e2397a',lab:'#8e939a'}, hold:'two',
+  behind:[['wheel',166,68,10,'R']],
+  front:[['screen',38,10,90,54],['stick',19,32],['pad',147,32,12],['cbtn',13,62,3.6,'BK'],['cbtn',25,62,3.6,'MN'],['btns',59,74,12,['ESC','VIEW','HOME','EDIT','RUN']],['bat',77,84,4],
+    ['screw',6,6],['screw',160,6],['screw',6,88],['screw',160,88]],
+  top:[['sma',14,'SDR'],['rj45',52,'ETH0'],['rj45',72,'ETH1'],['gpio',112,'GPIO-F0'],['sma',152,'SUB/LORA']],
+  left:[['usba',30,'USB-A'],['usba',48,'USB-A'],['sd',66,'µSD'],['pogo',47,'',{z:24,n:8}]],
+  right:[['usbc',22,'C · PD'],['usbc',34,'USB-C'],['hdmi',50,'HDMI'],['wheel',68,'wheel',{r:10,z:12}]],
+  notes:{Hold:'two thumbs, right index finger on the wheel',Feel:'slim core with snap-on packs (battery, LTE, keyboard)',Plus:'thin 24 mm core, add-ons snap on with magnets',Minus:'36 mm with a pack, more parts to tool'} },
+];
+
+// ---------- rendering ----------
+function bodyPath(v){return v.path||rrPath(0,0,v.W,v.H,v.r);}
+function frontEl(e,v){
+  const c=v.col, k=e[0];
+  switch(k){
+    case 'screen':return screen(e[1],e[2],e[3],e[4],c.acc);
+    case 'stick':return stick(e[1],e[2]);
+    case 'pad':return pad(e[1],e[2],e[3],v.ring||c.acc);
+    case 'knob':return knob(e[1],e[2],e[3],c.acc);
+    case 'btns':return btns(e[1],e[2],e[3],e[4],c.lab);
+    case 'cbtn':return cbtn(e[1],e[2],e[3],e[4],c.lab);
+    case 'bat':return bat(e[1],e[2],e[3]);
+    case 'batBar':return batBar(e[1],e[2],e[3]);
+    case 'screw':return screw(e[1],e[2]);
+    case 'grille':return grille(e[1],e[2],e[3],e[4]);
+    case 'slots':return slots(e[1],e[2],e[3],e[4]);
+    case 'fan':return fan(e[1],e[2],e[3],c.acc);
+    case 'text':return T(e[1],e[2],e[3],e[4],'middle',c.acc,600);
+    case 'lightbar':return `<rect x="${e[1]}" y="${e[2]}" width="${e[3]}" height="1.3" rx=".65" fill="${c.acc}" opacity=".75" filter="url(#glow)"/>`;
+  } return '';
+}
+function behindEl(e,v){
+  const c=v.col;
+  if(e[0]==='wheel')return wheelFront(e[1],e[2],e[3],e[4],c.acc);
+  if(e[0]==='knobSide')return knobSide(e[1],e[2],e[3],c.acc);
+  if(e[0]==='antenna')return antenna(e[1],e[2]);
+  return '';
+}
+function edgePorts(list,D,acc){
+  return list.map(p=>{const o=p[3]||{}; const z=o.z!==undefined?o.z:D/2; return PT[p[0]](p[1],z,o,acc);}).join('');
+}
+function card(v){
+  const gap=6, gapTop=v.gapTop||6, D=v.D, sW=v.sideW||D, lab=18;
+  const x0=-(gap+sW+lab), x1=v.W+gap+sW+lab, y0=-(gapTop+D+8), y1=v.H+15;
+  const c=v.col;
+  let s=`<svg class="v" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" xmlns="http://www.w3.org/2000/svg">`;
+  s+=`<defs><clipPath id="cl${v.n}"><path d="${bodyPath(v)}"/></clipPath></defs>`;
+  // top edge view
+  s+=`<g transform="matrix(1 0 0 -1 0 ${-gapTop})"><rect x="0" y="0" width="${v.W}" height="${D}" rx="3" fill="${c.body}" stroke="#0b0b0c" stroke-width=".5"/>${edgePorts(v.top,D,c.acc)}</g>`;
+  v.top.forEach(p=>{if(p[2])s+=T(p[1],-gapTop-D-2.2,p[2],2.3,'middle','var(--muted)');});
+  // side views
+  const sideShape= v.side?`<path d="${v.side}" fill="${c.body}" stroke="#0b0b0c" stroke-width=".5"/>`:`<rect x="0" y="0" width="${D}" height="${v.H}" rx="3" fill="${c.body}" stroke="#0b0b0c" stroke-width=".5"/>`;
+  const sideExtra = v.sideW? `<line x1="${D}" y1="14" x2="${D}" y2="80" stroke="#0b0b0c" stroke-width=".5" stroke-dasharray="1.5 1"/>`:'';
+  // left: x' = -gap - z ; y' = u   (local path drawn in (z,u))
+  s+=`<g transform="matrix(-1 0 0 1 ${-gap} 0)">${sideShape}${sideExtra}<g transform="matrix(0 1 1 0 0 0)">${edgePorts(v.left,D,c.acc)}</g></g>`;
+  s+=`<g transform="matrix(1 0 0 1 ${v.W+gap} 0)">${sideShape}${sideExtra}<g transform="matrix(0 1 1 0 0 0)">${edgePorts(v.right,D,c.acc)}</g></g>`;
+  v.left.forEach(p=>{if(p[2])s+=T(-gap-sW-1.6,p[1]+.8,p[2],2.3,'end','var(--muted)');});
+  v.right.forEach(p=>{if(p[2])s+=T(v.W+gap+sW+1.6,p[1]+.8,p[2],2.3,'start','var(--muted)');});
+  // front
+  (v.behind||[]).forEach(e=>s+=behindEl(e,v));
+  s+=`<path d="${bodyPath(v)}" fill="${v.frame?c.trim:c.body}" stroke="#0b0b0c" stroke-width=".6"/>`;
+  if(v.frame) s+=`<path d="${rrPath(v.frame,v.frame,v.W-2*v.frame,v.H-2*v.frame,4)}" fill="${c.body}"/>`;
+  if(v.facet) s+=`<path d="M17 4H155L168 17V79L155 92H17L4 79V17Z" fill="none" stroke="#3b3e42" stroke-width=".6"/>`;
+  if(v.spine) s+=`<path d="M${v.r} 0H${v.W-v.r}A${v.r} ${v.r} 0 0 1 ${v.W} ${v.r}V${v.spine}H0V${v.r}A${v.r} ${v.r} 0 0 1 ${v.r} 0Z" fill="${c.trim}"/><line x1="0" y1="${v.spine}" x2="${v.W}" y2="${v.spine}" stroke="#0b0b0c" stroke-width=".5"/>`;
+  if(v.bumpers){const b=v.bumpers;[[0,0],[v.W-b,0],[0,v.H-b],[v.W-b,v.H-b]].forEach(([x,y])=>s+=`<rect x="${x}" y="${y}" width="${b}" height="${b}" rx="${v.r}" fill="${c.trim}"/>`);}
+  v.front.forEach(e=>s+=frontEl(e,v));
+  // overlays: thumb reach
+  let hands='';
+  const ann=(px,py,r0,r1)=>`<path d="M${f(px-r1)} ${f(py)}A${r1} ${r1} 0 1 1 ${f(px+r1)} ${f(py)}A${r1} ${r1} 0 1 1 ${f(px-r1)} ${f(py)}ZM${f(px-r0)} ${f(py)}A${r0} ${r0} 0 1 0 ${f(px+r0)} ${f(py)}A${r0} ${r0} 0 1 0 ${f(px-r0)} ${f(py)}Z" fill-rule="evenodd" fill="#4aa3ff" fill-opacity=".16" stroke="#4aa3ff" stroke-opacity=".6" stroke-width=".4" stroke-dasharray="1.5 1"/>`;
+  if(v.hold==='one') hands=ann(v.W+6,v.H*0.74,28,70);
+  else if(v.hold==='grip') hands=ann(14,v.H*0.86,30,66)+ann(v.W-14,v.H*0.86,30,66);
+  else hands=ann(-8,v.H*0.8,34,72)+ann(v.W+8,v.H*0.8,34,72);
+  s+=`<g class="ov-hands" clip-path="url(#cl${v.n})">${hands}</g>`;
+  // overlays: size reference (filled in by JS)
+  s+=`<g class="ov-ref" data-w="${v.W}" data-h="${v.H}"></g>`;
+  // scale bar
+  s+=`<g transform="translate(0 ${v.H+7})"><rect x="0" y="0" width="50" height="1.6" fill="var(--ink)"/><rect x="10" y="0" width="10" height="1.6" fill="var(--card)"/><rect x="30" y="0" width="10" height="1.6" fill="var(--card)"/><rect x="0" y="0" width="50" height="1.6" fill="none" stroke="var(--ink)" stroke-width=".3"/>${T(52,1.6,'50 mm',2.4,'start','var(--muted)')}</g>`;
+  s+='</svg>';
+  const notes=Object.entries(v.notes).map(([k,t])=>`<p><span class="k">${k}:</span> ${t}</p>`).join('');
+  const dd=v.sideW?`${v.W} × ${v.H} × ${v.D}–${v.sideW} mm`:(v.side?`${v.W} × ${v.H} × 18–${v.D} mm`:`${v.W} × ${v.H} × ${v.D} mm`);
+  return `<article class="card" data-n="${v.n}"><div class="hd"><span class="num">${v.n}</span><span class="name">${v.name}</span><span class="tag">${v.tag}</span><span class="dims">${dd}</span></div>${s}<div class="notes">${notes}</div></article>`;
+}
+document.getElementById('grid').innerHTML=V.map(card).join('');
+
+// reference overlay
+const REF={card:[85.6,53.98,'card'],pager:[87,62,'Hak5 Pager'],f1:[155,67,'Flipper One']};
+function setRef(k){
+  document.body.classList.toggle('ref',k!=='none');
+  document.querySelectorAll('.ov-ref').forEach(g=>{
+    if(k==='none'){g.innerHTML='';return;}
+    const W=+g.dataset.w,H=+g.dataset.h,[w,h,l]=REF[k];
+    const x=(W-w)/2,y=(H-h)/2;
+    g.innerHTML=`<rect x="${f(x)}" y="${f(y)}" width="${w}" height="${h}" rx="3" fill="#ffffff" fill-opacity=".08" stroke="#ff3b30" stroke-width=".6" stroke-dasharray="2 1.2"/>`+T(x+1.5,y+3.6,l,2.6,'start','#ff3b30',700);
+  });
+}
+document.getElementById('ref').addEventListener('change',e=>setRef(e.target.value));
+document.getElementById('cbH').addEventListener('change',e=>document.body.classList.toggle('hands',e.target.checked));
+document.getElementById('grid').addEventListener('click',e=>{
+  const c=e.target.closest('.card'); if(!c)return;
+  document.querySelectorAll('.card.sel').forEach(x=>x.classList.remove('sel'));
+  c.classList.add('sel');
+  const v=V[+c.dataset.n-1];
+  document.getElementById('bar').innerHTML=`Your pick: <b>#${v.n} ${v.name}</b>. Tell Claude this number.`;
+});
+</script>
+</body>
+</html>

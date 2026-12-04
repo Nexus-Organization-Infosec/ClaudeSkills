@@ -27,12 +27,14 @@
     brightness: 1.12,        // gleicht die Lücken zwischen den Pixeln aus
     minLuminance: 0.03,      // fast schwarze Pixel weglassen
     maxDpr: 2,
+    click: true,             // Klick (oder Enter/Leertaste bei Fokus) schickt eine Welle vom Klickpunkt durch die Pixel
   };
 
   const VERTEX = `
     attribute vec2 a_grid; attribute vec3 a_color; attribute vec2 a_extra;
     uniform vec2 u_view; uniform vec2 u_offset; uniform float u_cell; uniform vec2 u_rot; uniform vec2 u_mouse;
     uniform float u_hover; uniform float u_intro; uniform float u_depth; uniform float u_size; uniform float u_lift; uniform float u_radius;
+    uniform vec4 u_waves[4];
     varying vec3 v_color; varying float v_mix;
     void main() {
       vec2 base = u_offset + (a_grid + 0.5) * u_cell;
@@ -41,6 +43,13 @@
       vec2 dm = base - u_mouse;
       float r = u_view.y * u_radius;
       p.z += u_depth * u_lift * u_hover * exp(-dot(dm, dm) / (r * r));
+      for (int i = 0; i < 4; i++) {
+        vec4 w = u_waves[i];
+        if (w.z < 0.0 || w.z > 2.4) continue;
+        float d = length(base - w.xy) / u_view.x;
+        float front = (d - w.z * 0.75) / 0.06;
+        p.z += u_depth * 5.0 * w.w * exp(-front * front) * exp(-w.z * 1.6) * (0.7 + 0.6 * a_extra.y);
+      }
       float t = clamp((u_intro - a_extra.y * 0.45) / 0.55, 0.0, 1.0);
       t = 1.0 - pow(1.0 - t, 3.0);
       p.z -= (1.0 - t) * (0.35 + a_extra.y) * u_view.x;
@@ -94,7 +103,7 @@
     gl.linkProgram(program);
     gl.useProgram(program);
     const uni = {};
-    ['u_view', 'u_offset', 'u_cell', 'u_rot', 'u_mouse', 'u_hover', 'u_intro', 'u_depth', 'u_size', 'u_bg', 'u_bright', 'u_lift', 'u_radius']
+    ['u_view', 'u_offset', 'u_cell', 'u_rot', 'u_mouse', 'u_hover', 'u_intro', 'u_depth', 'u_size', 'u_bg', 'u_bright', 'u_lift', 'u_radius', 'u_waves']
       .forEach(n => { uni[n] = gl.getUniformLocation(program, n); });
     const bg = hexToRgb(o.background);
     gl.uniform3f(uni.u_bg, bg[0], bg[1], bg[2]);
@@ -111,6 +120,7 @@
     let pointer = { x: 0.5, y: 0.5, inside: false };
     let mouse = { x: -1e5, y: -1e5 };
     let hover = 0, rotX = 0, rotY = 0;
+    const waves = [];   // {x, y, at} in CSS pixels and ms
 
     const image = new Image();
     image.src = o.source;
@@ -177,6 +187,11 @@
       gl.uniform1f(uni.u_hover, hover);
       gl.uniform1f(uni.u_intro, intro);
       gl.uniform1f(uni.u_depth, width * o.depth * dpr);
+      const packed = new Float32Array(16).fill(-1);
+      waves.forEach((w, i) => {
+        packed.set([w.x * dpr, w.y * dpr, (now - w.at) / 1000, reduced ? 0.4 : 1], i * 4);
+      });
+      gl.uniform4fv(uni.u_waves, packed);
       gl.drawArrays(gl.POINTS, 0, count);
       requestAnimationFrame(frame);
     };
@@ -192,8 +207,25 @@
       mouse = { x: event.clientX - rect.left, y: event.clientY - rect.top };
     };
     const onLeave = () => { pointer = { x: 0.5, y: 0.5, inside: false }; };
+    const wave = (x, y) => {
+      waves.unshift({ x, y, at: performance.now() });
+      waves.length = Math.min(waves.length, 4);
+    };
+    const onClick = event => {
+      const rect = container.getBoundingClientRect();
+      wave(event.clientX - rect.left, event.clientY - rect.top);
+    };
+    const onKey = event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      wave(width / 2, height / 2);
+    };
     container.addEventListener('pointermove', onMove);
     container.addEventListener('pointerleave', onLeave);
+    if (o.click) {
+      container.addEventListener('click', onClick);
+      container.addEventListener('keydown', onKey);
+    }
     addEventListener('resize', resize);
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) run(); });
     observer.observe(container);
@@ -215,6 +247,8 @@
         observer.disconnect();
         container.removeEventListener('pointermove', onMove);
         container.removeEventListener('pointerleave', onLeave);
+        container.removeEventListener('click', onClick);
+        container.removeEventListener('keydown', onKey);
         removeEventListener('resize', resize);
         canvas.remove();
       },

@@ -23,7 +23,10 @@ Bundled:
    ```bash
    python "<skill>/scripts/foto_zu_pixel.py" pfad/zum/foto.jpg --spalten 320 --ausgabe js/hero-pixel.js --variable HERO_PIXEL --demo vorschau.html
    ```
-   - `--spalten` sets the fineness. 320 is the tested default. Go to 400 for finer pixels and 240 for coarser ones; above 450 it gets heavy.
+   - `--spalten` sets the fineness. 320 is the tested default for a full-width hero. Go to 400 for finer pixels and 240 for coarser ones; above 450 it gets heavy.
+   - **Match the columns to the box, not to the photo.** Every pixel must cover about 4 screen pixels or more: `columns ≈ box width in CSS px / 5`. A small box (an icon or logo of 300 to 400 px) therefore needs about 60 to 80 columns, not 320. Finer than the screen, the grid turns into moiré lines that sweep across the picture as it tilts, and the pixels themselves disappear. The user saw exactly this on a 340 px icon at 260 columns (2026-11-27): "these lines keep appearing … where are the pixels???"
+   - **Pixel-art sources:** choose the columns as a multiple of the artwork's own grid. For example, the coldrelay icon is drawn on 40 squares, so 80 columns gives 2 × 2 pixels per square.
+   - Flatten a transparent PNG onto the section colour first (Pillow `alpha_composite`), or its transparent parts come out black or white.
    - `--zuschnitt l,o,r,u` crops first. `--helligkeit 1.1` brightens dark photos.
    - `--demo` writes a standalone preview. Open it, look at it, and send it to the user if needed.
 2. **Copy the module** `assets/pixel-relief.js` into the project, e.g. `js/pixel-relief.js`, and load it after the source:
@@ -39,7 +42,7 @@ Bundled:
    </script>
    ```
 3. **Hide the photo only while the effect is running:** `.pixel-relief-active .hero-foto{opacity:0}`. Without WebGL the container gets `pixel-relief-fallback` and the photo stays visible. Text over the image needs `position:relative; z-index:1` or higher, because the canvas sits at `z-index:0`.
-4. **Check it.** Take a screenshot with headless Chrome without `--disable-gpu`, because WebGL needs it. Move the mouse over the image and compare two screenshots: the tilt should be visible. Also check phone width (portrait zooms automatically) and `prefers-reduced-motion` (no intro, no swaying, mouse tilt stays).
+4. **Check it.** Take a screenshot with headless Chrome without `--disable-gpu`, because WebGL needs it (`--use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist` on Windows). Headless Chrome catches the intro half-way through, so the pixels look scattered. Give the page a still switch, `intro: new URLSearchParams(location.search).has('still') ? 0 : 2200`, and screenshot `page.html?still` to see the finished relief. Move the mouse over the image and compare two screenshots: the tilt should be visible. Also check phone width (portrait zooms automatically) and `prefers-reduced-motion` (no intro, no swaying, mouse tilt stays).
 
 ## Options (`PixelRelief.mount(el, {...})`)
 
@@ -54,6 +57,9 @@ Bundled:
 | `startAfter` | `null` | Promise, e.g. the end of a loading screen. The intro starts after it. |
 | `fit` | `cover` | `contain` shows the whole image, e.g. for a product photo. |
 | `brightness` | `1.12` | Compensates for the darkening caused by the gaps. |
+| `click` | `true` | A click sends a wave out from the click point: the pixels it passes jump forward and settle back. Up to four waves run at once. Enter or Space on the focused container sends one from the middle. For keyboard use, give the container `tabindex="0" role="button" aria-label="…"`. With `prefers-reduced-motion` the wave is smaller. |
+
+**Clickable:** the user loved the click wave ("BRO ITS SO COOL", 2026-11-27). Use it by default. Give the container `cursor: pointer`, and add a small hint under it ("Move over it, click it").
 
 ## What makes the effect work (from feedback)
 
