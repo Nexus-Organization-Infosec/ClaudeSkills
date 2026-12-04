@@ -49,4 +49,4 @@ The `/continue` prompt runs the [[continue]] skill: read the checkpoint, take a 
 
 ## Passing it to other sessions
 
-To give this rule to another session, send it: "Use the continue-after-reset skill (C:\Users\Flo\.claude\skills\continue-after-reset\SKILL.md): ceiling as before, keep going to 90 %, hard stop at 90 %, then CronCreate a one-shot /continue timer for the reset." A session that started before the skill existed may not list it yet; it can read the file directly.
+To give this rule to another session, send it: "Use the continue-after-reset skill (`~/.claude/skills/continue-after-reset/SKILL.md`): ceiling as before, keep going to 90 %, hard stop at 90 %, then CronCreate a one-shot /continue timer for the reset." A session that started before the skill existed may not list it yet; it can read the file directly.

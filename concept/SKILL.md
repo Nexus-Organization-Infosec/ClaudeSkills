@@ -12,7 +12,7 @@ The user decides by **looking**, not by reading jargon. Two stages. Pick the sta
 | Nothing picked yet ("render me 10 variants", "show me options") | **1: 2D variants** | `variants.html`, N numbered cards | `templates/variants_2d.html` |
 | A variant is chosen, now shapes/sub-options differ ("which back?", "show differences") | **2: 3D compare** | `web/concepts.html` + STLs, served over http | `templates/compare_3d.html` + `templates/concepts_example.scad` |
 
-Reference originals (WEDGE-1 handheld): `C:/Users/Flo/Downloads/pea+gun_stls/handheld/variants.html` (stage 1) and `handheld/web/concepts.html` served at `http://localhost:8767/concepts.html` (stage 2). Copy the template, then replace the data block. Don't rebuild the page from scratch.
+Reference originals (a previous handheld project, from the project folder): `handheld/variants.html` (stage 1) and `handheld/web/concepts.html` served locally, for example at `http://localhost:8767/concepts.html` (stage 2). Copy the template, then replace the data block. Don't rebuild the page from scratch.
 
 ## Stage 1: N numbered 2D variants (default N = 10, or the number the user says)
 
