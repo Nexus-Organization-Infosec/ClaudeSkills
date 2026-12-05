@@ -14,7 +14,7 @@ A set of custom skills for Claude Code. Each folder holds one skill and a `SKILL
 
 Either way, start a new Claude Code session and type `/` to see them, or just describe what you want and the matching skill kicks in on its own.
 
-Heads up: a few skills (`shutdown-when-done`, `control`, `play-sound-when-done`) contain scripts with hardcoded Windows paths under one username. Edit those paths to your own before using them.
+The skill scripts use `$HOME` instead of a fixed username, so they work for whoever installs them.
 
 ## The skills
 
