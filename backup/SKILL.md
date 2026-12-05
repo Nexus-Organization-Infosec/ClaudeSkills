@@ -23,7 +23,7 @@ By default `BACKUP/` is created **next to the project** (in its parent folder), 
 From the Bash tool, pass the project path (or run it with the project as the working directory and no arg):
 
 ```bash
-C:/Users/flori/.claude/skills/backup/scripts/backup.bat "<full path to the project root>"
+$HOME/.claude/skills/backup/scripts/backup.bat "<full path to the project root>"
 ```
 
 Optional second argument sets a custom backup root: `backup.bat "<project>" "<backup root>"`.

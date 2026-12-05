@@ -36,7 +36,7 @@ The user is leaving the machine (going to bed, heading out) and trusts you to po
 One command, run with the Bash tool, as the very last action of the session. It shows a Claude-branded Windows toast notification, then schedules the shutdown:
 
 ```bash
-C:/Users/flori/.claude/skills/shutdown-when-done/scripts/finish.bat
+$HOME/.claude/skills/shutdown-when-done/scripts/finish.bat
 ```
 
 The default delay is 60 seconds. Honor a different delay if the user asked for one by passing it as the only argument ("give me 5 minutes" → `finish.bat 300`); for "immediately" pass `5`, never `0`, so a cancel window always exists.

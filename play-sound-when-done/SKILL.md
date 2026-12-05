@@ -13,7 +13,7 @@ The user wants an audible "I'm done" so they can step away and come back when th
 2. **Play the chime** (Bash tool). It's a warm completion sound bundled with the skill, played synchronously over the default speakers:
 
    ```bash
-   C:/Users/flori/.claude/skills/play-sound-when-done/scripts/play.bat
+   $HOME/.claude/skills/play-sound-when-done/scripts/play.bat
    ```
 
 3. That's it — then give your normal wrap-up. Play the sound **once**, at the end, not between steps.

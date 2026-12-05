@@ -16,7 +16,7 @@ Before planning, make sure you know what the user actually wants. Restate the go
 
 ## Step 2: Plan greatly — write Plan.md
 
-Write your full plan to **`C:/Users/flori/.claude/skills/map/Plan.md`** (in the skill's own folder, deliberately *not* in the user's project). This is where you think hard and at length — it costs nothing because it's thrown away after. Cover:
+Write your full plan to **`$HOME/.claude/skills/map/Plan.md`** (in the skill's own folder, deliberately *not* in the user's project). This is where you think hard and at length — it costs nothing because it's thrown away after. Cover:
 
 - **Goal** — what success looks like, restated precisely.
 - **Constraints & context** — what's fixed, what the environment requires, what to avoid.
@@ -61,7 +61,7 @@ Work through the tasks in order. As each one is genuinely finished, update its l
 
 ## Step 5: Clean up — delete Plan.md
 
-Once the run is complete (all tasks done, or the work reached a natural stopping point), **delete `C:/Users/flori/.claude/skills/map/Plan.md`**. Its thinking has served its purpose and shouldn't linger. **Leave Tasks.md in the project** — it's the deliverable record, with its boxes checked.
+Once the run is complete (all tasks done, or the work reached a natural stopping point), **delete `$HOME/.claude/skills/map/Plan.md`**. Its thinking has served its purpose and shouldn't linger. **Leave Tasks.md in the project** — it's the deliverable record, with its boxes checked.
 
 Then give the user a one or two sentence wrap-up: what got done, and that Tasks.md in the project holds the completed checklist.
 

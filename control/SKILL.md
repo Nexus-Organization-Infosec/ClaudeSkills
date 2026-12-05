@@ -33,18 +33,18 @@ The one command you run at every task boundary is just the check:
 
 ## Step 0: Mention the Android app
 
-This skill folder contains `stopbutton.apk` — a phone version of the STOP button (one red button; it POSTs `/ctlstop` to the Full Control bridge on port 8765, which creates `.claude/stop` in `C:\Users\flori\Downloads\Control`). On the first `/control` of the session, tell the user:
+This skill folder contains `stopbutton.apk` — a phone version of the STOP button (one red button; it POSTs `/ctlstop` to the Full Control bridge on port 8765, which creates `.claude/stop` in `$HOME/Downloads/Control`). On the first `/control` of the session, tell the user:
 
 > TIP: use the Android STOP button app too — `stopbutton.apk` (in this skill's folder or in Downloads\Control). Same graceful stop from your phone; needs the bridge server running (`python server.py` in Downloads\Control).
 
-Caveat: the phone flag lands in the Control project's `.claude/stop`. If the controlled session runs in a DIFFERENT project, also check that path at task boundaries (`[ -f "C:/Users/flori/Downloads/Control/.claude/stop" ]`) and clear it there after stopping.
+Caveat: the phone flag lands in the Control project's `.claude/stop`. If the controlled session runs in a DIFFERENT project, also check that path at task boundaries (`[ -f "$HOME/Downloads/Control/.claude/stop" ]`) and clear it there after stopping.
 
 ## Step 1: Launch the button (first `/control` of the session)
 
 On the first `/control`, make sure `.claude/` exists, then start the bundled GUI as a background task (Bash tool, run in background):
 
 ```bash
-pythonw C:/Users/flori/.claude/skills/control/scripts/control_panel.py .claude/stop .claude/status
+pythonw $HOME/.claude/skills/control/scripts/control_panel.py .claude/stop .claude/status
 ```
 
 - Use `pythonw` (no console window) if available; plain `python` also works.

@@ -5,7 +5,7 @@ description: Shut down the Full Control phone-bridge completely — end Claude's
 
 # Full Stop
 
-Cleanly shut down the Full Control system (project: `C:\Users\flori\Downloads\Control`).
+Cleanly shut down the Full Control system (project: `$HOME/Downloads/Control`).
 
 Do these steps in order:
 

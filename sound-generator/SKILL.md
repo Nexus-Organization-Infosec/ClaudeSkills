@@ -54,9 +54,9 @@ There are ready examples baked in — `python gen_sound.py --demo chime|alert|er
 Run the engine, then play it so the user hears it:
 
 ```bash
-python C:/Users/flori/.claude/skills/sound-generator/scripts/gen_sound.py --spec spec.json --play
+python $HOME/.claude/skills/sound-generator/scripts/gen_sound.py --spec spec.json --play
 # or a quick built-in example:
-python C:/Users/flori/.claude/skills/sound-generator/scripts/gen_sound.py --demo success --out out.wav --play
+python $HOME/.claude/skills/sound-generator/scripts/gen_sound.py --demo success --out out.wav --play
 ```
 
 `--play` plays the WAV synchronously (Windows .NET SoundPlayer). If the user can't hear it, that's usually system volume / output device, not the file — confirm the WAV was written (the script prints the path and duration).
@@ -75,7 +75,7 @@ Regenerate and replay until they're happy.
 ## Step 5: Place the result
 
 - **Save to their app/project** — write the WAV where they want it and tell them the path.
-- **Install as the done-chime** — if they want this to become the [[play-sound-when-done]] sound, render it to `C:/Users/flori/.claude/skills/play-sound-when-done/assets/claude_done.wav` (overwrites the default). Confirm before overwriting, and mention they can revert by re-running that skill's `make_sound.py`.
+- **Install as the done-chime** — if they want this to become the [[play-sound-when-done]] sound, render it to `$HOME/.claude/skills/play-sound-when-done/assets/claude_done.wav` (overwrites the default). Confirm before overwriting, and mention they can revert by re-running that skill's `make_sound.py`.
 - **Just a file** — leave it at the chosen path and report where it is.
 
 ## Notes

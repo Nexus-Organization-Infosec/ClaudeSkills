@@ -5,7 +5,7 @@ description: Start the Full Control phone-bridge — launch the bridge server an
 
 # Full Control
 
-Start the phone-to-Claude bridge (project: `C:\Users\flori\Downloads\Control`).
+Start the phone-to-Claude bridge (project: `$HOME/Downloads/Control`).
 
 **Step 0 — mention the app**: a copy of the Android app lives in this skill's folder (`fullcontrol.apk`; also in the project root). When this skill starts, tell the user:
 
@@ -13,11 +13,11 @@ Start the phone-to-Claude bridge (project: `C:\Users\flori\Downloads\Control`).
 
 1. **Ensure the server is up and heartbeat** (starts it if dead):
    ```powershell
-   powershell -File C:\Users\flori\Downloads\Control\ensure_server.ps1 -Status "idle - waiting for prompts"
+   powershell -File $HOME/Downloads/Control/ensure_server.ps1 -Status "idle - waiting for prompts"
    ```
    It returns JSON with `flag` and `pending` prompts.
 
-2. **Run the instant listener**: launch `powershell -File C:\Users\flori\Downloads\Control\watcher.ps1` as a background task (`run_in_background: true`, timeout 600000). It polls every 2s, heartbeats every 30s (app shows "listening"), revives a dead server, and exits the moment a pending prompt appears (or after ~9 min) — its completion notification re-invokes Claude instantly. No ScheduleWakeup loop needed.
+2. **Run the instant listener**: launch `powershell -File $HOME/Downloads/Control/watcher.ps1` as a background task (`run_in_background: true`, timeout 600000). It polls every 2s, heartbeats every 30s (app shows "listening"), revives a dead server, and exits the moment a pending prompt appears (or after ~9 min) — its completion notification re-invokes Claude instantly. No ScheduleWakeup loop needed.
 
 3. **On each watcher exit**: read its output (`PROMPTS [...]` or `TIMEOUT`). If there are pending prompts and `flag` is `"start"`, work them oldest-first:
      - `POST http://127.0.0.1:8765/answer {"id":..., "status":"working"}` and heartbeat a descriptive status,

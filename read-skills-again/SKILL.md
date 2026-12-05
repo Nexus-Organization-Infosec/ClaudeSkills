@@ -21,7 +21,7 @@ Stop and **actually re-read the skill files from disk.** Not the one-line descri
    - "Read the skills again" with no context and no active task → re-read the ones you most recently claimed to be applying.
 
 2. **Open the actual files and read them fully.** They live in the skills directory, one folder per skill:
-   `C:/Users/flori/.claude/skills/<name>/SKILL.md`
+   `$HOME/.claude/skills/<name>/SKILL.md`
    Use the Read tool on each file. Read the **whole** body, not just the frontmatter — the rules that matter are in the steps, notes, and banned-reasons sections. If a skill has bundled `references/` or `scripts/`, glance at those too when they're relevant.
 
 3. **Notice what changed.** Actively compare against what you assumed. Call out to yourself (briefly) anything that's different from your prior understanding — a new argument, a new rule, a new forbidden rationalization — so you actually apply the current version, not the remembered one.

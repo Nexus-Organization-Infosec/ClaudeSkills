@@ -43,7 +43,7 @@ Battery percentage is not linear — it falls slowly up high and **plummets near
 
   Launch it in the background (`run_in_background: true`):
   ```bash
-  powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/flori/.claude/skills/laptop-mode/scripts/battery_watch.ps1 -StatusFile .claude/battery-status.txt
+  powershell -NoProfile -ExecutionPolicy Bypass -File $HOME/.claude/skills/laptop-mode/scripts/battery_watch.ps1 -StatusFile .claude/battery-status.txt
   ```
   Then check it with an instant peek at each boundary:
   ```bash

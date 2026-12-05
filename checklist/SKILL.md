@@ -34,7 +34,7 @@ EOF
 Start it as a background task (Bash tool, `run_in_background: true`) so it doesn't block — use `pythonw` for no console window (`python` also works):
 
 ```bash
-pythonw C:/Users/flori/.claude/skills/checklist/scripts/checklist_panel.py .claude/checklist/ideas.txt .claude/checklist/approved.txt .claude/checklist/done.txt
+pythonw $HOME/.claude/skills/checklist/scripts/checklist_panel.py .claude/checklist/ideas.txt .claude/checklist/approved.txt .claude/checklist/done.txt
 ```
 
 Tell the user the checklist window is up: tick the ideas you want, then **Send/Approve**; unticked ideas won't be built. (Closing the window with the X approves nothing.)
