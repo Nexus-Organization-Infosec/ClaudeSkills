@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="{{scheme}}">
+<title>{{title}}</title>
+<link rel="icon" href="{{icon}}">
+<script>window.DECK={{deck}};</script>
+<style>
+{{css}}
+</style>
+</head>
+<body class="no-trans">
+<div class="viewport" id="viewport">
+<div class="stage" id="stage">
+{{slides}}
+<div class="progress"><i id="progressBar"></i></div>
+</div>
+</div>
+<nav class="ui" aria-label="{{title}}">
+  <button data-act="fs" data-str="fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button data-act="prev" data-str="prev"><svg viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19"/></svg></button>
+  <button data-act="next" data-str="next"><svg viewBox="0 0 24 24"><path d="M9 5 L16 12 L9 19"/></svg></button>
+  <button data-act="help" data-str="shortcuts">?</button>
+</nav>
+<div class="notes-panel" id="notesPanel" aria-live="polite"></div>
+<div class="overlay" id="help" role="dialog"><div class="help-box"></div></div>
+<div class="blackout" id="blackout"></div>
+<div class="toast" id="toast"></div>
+<div class="cards" id="cards"></div>
+<script>window.ASSETS={{assets}};</script>
+{{scripts}}
+</body>
+</html>

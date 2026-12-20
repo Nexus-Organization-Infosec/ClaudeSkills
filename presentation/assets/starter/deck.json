@@ -1,0 +1,20 @@
+{
+  "title": "Untitled",
+  "lang": "en",
+  "file": "presentation.html",
+  "name": "",
+  "goalMinutes": 7,
+  "maxMinutes": 10,
+  "theme": {
+    "bg": "#101418",
+    "text": "#EEF2F5",
+    "accent": "#3FA7CF",
+    "display": "\"Bahnschrift\",\"DIN Alternate\",\"Roboto Condensed\",\"Arial Narrow\",sans-serif",
+    "sans": "\"Segoe UI Variable Display\",\"Segoe UI\",Roboto,system-ui,sans-serif",
+    "mono": "\"Cascadia Mono\",Consolas,\"Roboto Mono\",monospace"
+  },
+  "fonts": [],
+  "images": {},
+  "forbidden": [],
+  "strings": {}
+}

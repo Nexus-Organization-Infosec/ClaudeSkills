@@ -1,0 +1,5 @@
+Locked on 2026-12-10 ~17:50 after the K2's bed crashed into the nozzle on a print started by the CLI.
+Prime suspect: the CLI's automatic fallback to Moonraker's /printer/print/start (added 2026-12-10, now removed),
+which runs the file without the K2's own pre-print sequence (homing, z-align, probing) right after a cancelled job.
+Before unlocking: inspect/replace the nozzle, check the bed and Z homing on the printer screen, and read the
+incident notes in ~/.claude/skills/creality/INCIDENT-2026-12-10.md.

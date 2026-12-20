@@ -1,0 +1,111 @@
+<!-- STARTER SLIDES. Each one shows a component; keep the ones that fit the topic, replace all texts, delete the rest.
+     section:  class="slide", data-label (name in strip, cards, presenter), data-time (planned minutes:seconds)
+     entrance: data-anim style="--d:N" (staggered), data-at="ms" (at a fixed moment), data-late (plain fade for lines and drawings)
+     change:   data-transition="..." how the slide before leaves, data-morph="..." its tiles become this slide's model or relief -->
+
+<section class="slide" data-label="Title" data-time="0:20">
+  <div class="title-block">
+    <h1 class="pxtext" data-fx="pixeltext" data-origin="0,0.5" data-intro="1400">A title that<br>says something</h1>
+    <p class="title-sub" data-anim style="--d:2"><b>Who is speaking</b><br>Occasion and month</p>
+    <p class="title-name" data-config="name" data-anim style="--d:3"></p>
+  </div>
+  <aside class="notes">
+    <p>Full sentences, the way they are spoken. <b>Bold</b> marks the words to land on.</p>
+    <p class="reserve"><b>For questions:</b> facts that are not part of the planned talk.</p>
+  </aside>
+  <ul class="card-points"><li>Greeting</li><li>What this talk is about</li></ul>
+</section>
+
+<section class="slide" data-label="One idea, one object" data-time="0:45" data-morph="stream">
+  <div class="head" style="right:auto;width:980px">
+    <h2 data-anim style="--d:0">One idea, one object</h2>
+    <p class="lead" data-anim style="--d:1">The sentence the audience should remember</p>
+  </div>
+  <ul class="points abs" style="left:120px;top:380px;width:820px">
+    <li data-anim style="--d:2"><b>First</b> thing to say</li>
+    <li data-anim style="--d:3"><b>Second</b> thing to say</li>
+    <li data-anim style="--d:4"><b>Third</b> thing to say</li>
+  </ul>
+  <p class="takeaway" data-anim style="--d:6"><span>Takeaway:</span>why it matters</p>
+  <div class="three" data-scene="headset" data-alt="Headset" style="left:980px;top:150px;width:840px;height:780px"></div>
+  <aside class="notes"><p>Say what the object stands for, then the three points.</p></aside>
+  <ul class="card-points"><li>First</li><li>Second</li><li>Third</li></ul>
+</section>
+
+<section class="slide" data-label="Overview" data-time="0:20" data-transition="explode">
+  <div class="head">
+    <h2 data-anim style="--d:0">Three parts</h2>
+    <p class="lead" data-anim style="--d:1">A click on an icon jumps there</p>
+  </div>
+  <ul class="icon-grid" style="width:1100px">
+    <li data-anim style="--d:2"><button data-go="4"><svg class="pixel-icon" data-icon="laptop"></svg><span class="icon-name">A record</span><span class="icon-desc">one example in detail</span></button></li>
+    <li data-anim style="--d:3"><button data-go="5"><svg class="pixel-icon" data-icon="headset"></svg><span class="icon-name">A process</span><span class="icon-desc">drawn as a route</span></button></li>
+    <li data-anim style="--d:4"><button data-go="6"><svg class="pixel-icon" data-icon="doc"></svg><span class="icon-name">A comparison</span><span class="icon-desc">situation and result</span></button></li>
+  </ul>
+  <aside class="notes"><p>One sentence per part, no details yet.</p></aside>
+  <ul class="card-points"><li>Three parts</li></ul>
+</section>
+
+<section class="slide" data-label="A record" data-time="0:50" data-transition="rows">
+  <div class="head">
+    <h2 data-anim style="--d:0">A record</h2>
+    <p class="lead" data-anim style="--d:1">One concrete example beats five bullet points</p>
+  </div>
+  <dl class="spec abs" style="left:120px;top:370px;width:820px">
+    <div data-anim style="--d:2"><dt>Number</dt><dd class="num" data-live data-count="42" data-pad="4" data-delay="900" data-dur="900">0042</dd></div>
+    <div data-anim style="--d:3"><dt>Name</dt><dd data-fx="decode" data-delay="700">Example device</dd></div>
+    <div data-anim style="--d:4"><dt>Status</dt><dd data-live data-seq="New|Checked|Ready" data-seq-at="0|3000|5000">Ready</dd></div>
+  </dl>
+  <p class="stages abs" style="left:120px;top:760px;width:900px"><span data-at="900">Register</span><i>›</i><span data-at="3000">Check</span><i>›</i><span data-at="5000">Hand over</span></p>
+  <p class="takeaway" data-anim style="--d:6"><span>Takeaway:</span>order makes things easy to find</p>
+  <aside class="notes"><p>Walk through the life of this one example.</p></aside>
+  <ul class="card-points"><li>Register, check, hand over</li></ul>
+</section>
+
+<section class="slide" data-label="A process" data-time="0:50" data-transition="columns">
+  <div class="head">
+    <h2 data-anim style="--d:0">A process</h2>
+    <p class="lead" data-anim style="--d:1">From request to solution</p>
+  </div>
+  <svg class="route" data-late style="left:120px;top:470px;width:1680px;height:300px" viewBox="0 0 1680 300">
+    <path class="r-line" d="M40 120H1640"/><path class="r-fill" pathLength="1" d="M40 120H1640"/>
+    <circle class="stn pass" style="--sd:900ms" cx="40" cy="120" r="20"/><circle class="stn pass" style="--sd:1800ms" cx="573" cy="120" r="20"/>
+    <circle class="stn pass" style="--sd:2800ms" cx="1106" cy="120" r="20"/><circle class="stn pass" style="--sd:3800ms" cx="1640" cy="120" r="20"/>
+    <text x="20" y="60">Request</text><text x="573" y="60" text-anchor="middle">Sort</text><text x="1106" y="60" text-anchor="middle">Solve</text><text x="1660" y="60" text-anchor="end">Feedback</text>
+    <text class="sb" x="20" y="190">by phone or mail</text><text class="sb" x="1660" y="190" text-anchor="end">and write it down</text>
+  </svg>
+  <p class="takeaway" data-anim style="--d:5"><span>Takeaway:</span>ask first, then act</p>
+  <aside class="notes"><p>Follow one request along the line.</p></aside>
+  <ul class="card-points"><li>Request, sort, solve, feedback</li></ul>
+</section>
+
+<section class="slide" data-label="A comparison" data-time="0:40" data-transition="page">
+  <div class="head">
+    <h2 data-anim style="--d:0">A comparison</h2>
+    <p class="lead" data-anim style="--d:1">What was hard and what came out of it</p>
+  </div>
+  <div class="pairs abs" style="left:120px;top:370px;width:1400px">
+    <div class="row hdr" data-anim style="--d:2"><span>Situation</span><span></span><span>Result</span></div>
+    <div class="row" data-anim style="--d:3"><span class="a">First case</span><svg viewBox="0 0 56 28"><path d="M4 14H50M38 4L50 14L38 24"/></svg><span class="b">what changed</span></div>
+    <div class="row" data-anim style="--d:4"><span class="a">Second case</span><svg viewBox="0 0 56 28"><path d="M4 14H50M38 4L50 14L38 24"/></svg><span class="b">what changed</span></div>
+  </div>
+  <aside class="notes"><p>One honest example each.</p></aside>
+  <ul class="card-points"><li>First case</li><li>Second case</li></ul>
+</section>
+
+<section class="slide" data-label="Thank you" data-time="0:10" data-transition="stars">
+  <div class="title-block" style="top:380px">
+    <h1 class="pxtext" data-fx="pixeltext" data-origin="0,0.5" data-intro="1000">Thank you</h1>
+    <p class="title-sub" data-anim style="--d:3"><b>Questions?</b></p>
+  </div>
+  <aside class="notes"><p>Thank them, then wait for questions.</p></aside>
+  <ul class="card-points"><li>Thanks, questions</li></ul>
+</section>
+
+<section class="slide" data-label="Sources" data-time="" data-transition="suck">
+  <div class="head"><h2>Sources</h2></div>
+  <dl class="sources">
+    <dt>3D models</dt><dd>“Headset” by sudeepsingh <span>blendswap.com/blend/26493, CC0, simplified</span></dd>
+    <dt>Software</dt><dd>three.js r149 <span>threejs.org, MIT</span></dd>
+  </dl>
+</section>

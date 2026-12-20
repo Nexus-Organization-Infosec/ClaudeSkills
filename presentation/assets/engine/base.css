@@ -1,0 +1,295 @@
+/* Deck base styles. Colours and fonts come from deck.json (build.py writes them as :root variables).
+   The stage is always 1920 x 1080; all sizes are stage pixels. Own styles go into slides.css. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overscroll-behavior:none;background:var(--bg);color:var(--text);font-family:var(--sans)}
+body{overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+
+/* ---------- Stage ---------- */
+.viewport{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;user-select:none;-webkit-user-select:none}
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--bg);opacity:0;visibility:hidden}
+.slide.active{opacity:1;visibility:visible}
+.slide:not(.active){pointer-events:none}
+.slide .notes,.slide .card-points{display:none}
+.no-trans .slide,.no-trans .slide *{transition:none!important}
+.loader{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:var(--bg);transition:opacity .4s ease}
+.loader.off{opacity:0;pointer-events:none}
+.loader div{width:320px;text-align:center}
+.loader img{max-width:230px;max-height:120px;display:block;margin:0 auto 34px}
+.loader p{font-size:17px;color:var(--muted);margin:0 0 14px}
+.loader i{display:block;height:4px;background:var(--line);overflow:hidden}
+.loader b{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .15s linear}
+.pxfade{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:25}
+.cloud{position:fixed;left:0;top:0;width:100vw;height:100vh;image-rendering:pixelated;pointer-events:none;z-index:15}
+
+/* ---------- Entrance: --late is set by the engine, it waits until the old slide is gone ---------- */
+[data-anim]{opacity:0;transform:translateY(16px);
+  transition:opacity .5s ease,transform .65s var(--ease);transition-delay:calc(var(--d,0) * 62ms + 100ms + var(--late,0ms))}
+.slide.active [data-anim]{opacity:1;transform:none}
+[data-at]{transition:opacity .45s ease,transform .5s var(--ease)}
+.slide.active [data-at]:not(.on){opacity:0;transform:translateY(10px)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.slide.active [data-late]{animation:fadeIn .45s ease both;animation-delay:calc(60ms + var(--late,0ms))}
+.static [data-anim]{opacity:1!important;transform:none!important;transition:none!important}
+.static *{animation:none!important}
+
+/* ---------- Type ---------- */
+h1{font-family:var(--display);font-size:112px;line-height:1.02;font-weight:700}
+h2{font-family:var(--display);font-size:82px;line-height:1.05;font-weight:700}
+.head{position:absolute;left:120px;top:92px;right:120px;z-index:3}
+.lead{font-size:46px;line-height:1.25;font-weight:500;color:var(--text2);margin-top:16px}
+.takeaway{position:absolute;left:120px;top:880px;width:820px;font-size:40px;line-height:1.3;font-weight:600}
+.takeaway span{font-weight:400;color:var(--muted);margin-right:.3em}
+.note{font-size:28px;color:var(--dim)}
+.abs{position:absolute}
+.folio{position:absolute;right:40px;bottom:18px;padding:18px 24px;font:500 26px/1 var(--mono);color:var(--dim);z-index:8;cursor:pointer;transition:opacity .5s ease,color .2s ease}
+.folio:hover{color:var(--text)!important}
+body:not(.ui-visible) .folio,body:not(.ui-visible) .progress{opacity:0}
+
+/* ---------- Pixel relief ---------- */
+.relief{position:absolute;overflow:hidden;background:var(--bg)}
+.relief .relief-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.relief.pixel-relief-active .relief-photo{opacity:0}
+.relief.full{inset:0}
+/* data-sharp: the photo lies under the pixels, the engine shows it once they cover it completely */
+.relief[data-sharp]{isolation:isolate}
+.relief[data-sharp] .relief-photo{z-index:-1}
+.relief[data-sharp].sharp .relief-photo{opacity:1}
+.relief[data-fit="contain"] .relief-photo{object-fit:contain}
+.scrim{position:absolute;inset:0;pointer-events:none;z-index:1}
+.scrim-left{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 84%,transparent) 30%,color-mix(in srgb,var(--bg) 38%,transparent) 52%,transparent 68%)}
+.scrim-right{background:linear-gradient(270deg,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 84%,transparent) 32%,color-mix(in srgb,var(--bg) 38%,transparent) 54%,transparent 70%)}
+
+/* ---------- Components. Delete what the deck does not use, position them in slides.css or inline ---------- */
+.title-block{position:absolute;left:120px;top:250px;width:1200px;z-index:2;pointer-events:none}
+.title-block h1{font-size:104px}
+.title-logo{display:block;width:300px;height:auto;margin:0 0 56px}
+.title-sub{font-size:48px;line-height:1.3;margin-top:44px}
+.title-sub b{font-weight:600;color:var(--accent-l)}
+.title-name{font-size:40px;margin-top:40px;color:var(--muted);font-weight:600}
+.end-block{position:absolute;left:1010px;top:330px;width:800px;z-index:2;pointer-events:none}
+.end-block h1{font-size:128px}
+.end-block p{font-size:84px;font-weight:700;color:var(--accent);margin-top:18px}
+
+.points{list-style:none;padding:0}
+.points li{position:relative;font-size:50px;line-height:1.24;padding-left:46px;margin-bottom:26px}
+.points li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;background:var(--accent-d);transform:translateY(-50%)}
+
+/* facts: big statements between hairlines */
+.facts{list-style:none;padding:0}
+.facts li{font-size:46px;line-height:1.25;padding:20px 0;border-top:2px solid var(--line)}
+.facts li:last-child{border-bottom:2px solid var(--line)}
+/* tags: small caption, big value, side by side */
+.tags{display:grid;grid-auto-flow:column;justify-content:start;gap:0 64px}
+.tags dt{font-size:30px;color:var(--muted);font-weight:600;grid-row:1}
+.tags dd{grid-row:2;font-family:var(--display);font-size:48px;font-weight:600;color:var(--accent-l);margin-top:4px}
+/* spec: one record, e.g. an inventory entry or a set-up */
+.spec div{display:grid;grid-template-columns:260px 1fr;align-items:baseline;padding:14px 0;border-top:2px solid var(--line)}
+.spec div:last-child{border-bottom:2px solid var(--line)}
+.spec dt{font-size:28px;color:var(--muted)}
+.spec dd{font-family:var(--display);font-size:40px;font-weight:600;line-height:1.2}
+.spec .num{font-size:52px;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent-l)}
+/* stages: stations of a cycle that light up one after the other (give each span data-at) */
+.stages{font-family:var(--display);font-size:30px;color:var(--muted)}
+.stages span{transition:color .4s ease,opacity .4s ease}
+.slide.active .stages span[data-at]:not(.on){opacity:.5;transform:none}
+.stages span.on{color:var(--text)}
+.stages span.on:not(:has(~ .on)){color:var(--accent-l)}
+.stages i{font-style:normal;color:var(--accent);margin:0 .35em}
+.flash{animation:flash .9s ease}
+@keyframes flash{from{color:var(--accent-l)}}
+/* rows: headed lines over a column, dimmed until their data-at */
+.rows{list-style:none;padding:0}
+.rows li{padding:14px 0;border-top:2px solid var(--line);transition:opacity .4s ease}
+.rows li:last-child{border-bottom:2px solid var(--line)}
+.rows h3{font-family:var(--display);font-size:46px;font-weight:600;line-height:1.1}
+.rows p{margin:6px 0 0;font-size:32px;color:var(--muted)}
+.slide.active .rows li[data-at]:not(.on){opacity:.28;transform:none}
+/* icon-grid: overview with pixel icons, buttons jump to slides (data-go) */
+.icon-grid{position:absolute;left:120px;top:388px;width:1680px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:24px;list-style:none;padding:0}
+.icon-grid button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:8px 0}
+.icon-grid button:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+.pixel-icon{display:block;width:192px;height:192px;margin:0 0 30px;overflow:visible}
+.pixel-icon rect{transform-box:fill-box;transform-origin:center;transition:fill .2s}
+.pixel-icon .pg{fill:var(--accent)} .pixel-icon .pw{fill:var(--text)} .pixel-icon .pd{fill:var(--accent-d)}
+.icon-grid button:hover .pw,.icon-grid button:focus-visible .pw{fill:var(--accent-l)}
+.slide.active .pixel-icon rect{animation:pxIn .45s var(--ease) both;animation-delay:calc(var(--pd) * .5 + var(--late,0ms))}
+@keyframes pxIn{from{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.35)}to{opacity:1;transform:none}}
+.icon-name{display:block;font-family:var(--display);font-size:38px;font-weight:700;line-height:1.12;transition:color .2s}
+.icon-grid button:hover .icon-name{color:var(--accent-l)}
+.icon-desc{display:block;font-size:30px;line-height:1.3;color:var(--muted);margin-top:10px}
+/* route: a process drawn like a transit line. SVG with .r-line (base), .r-fill pathLength="1" (grows), .stn, .stn.pass style="--sd:1200ms" */
+.route{position:absolute;overflow:visible}
+.route text{fill:var(--text);font-family:var(--display);font-size:38px;font-weight:600}
+.route .sb{font-family:var(--sans);font-size:26px;font-weight:400;fill:var(--muted)}
+.route .r-line{fill:none;stroke:var(--line2);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.route .r-fill{fill:none;stroke:var(--accent);stroke-width:14;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0}
+.route .stn{fill:var(--bg);stroke:var(--text);stroke-width:6}
+.route .stn.pass{fill:var(--accent)}
+@keyframes lineFill{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes stationPass{from{fill:var(--bg)}to{fill:var(--accent)}}
+.slide.active .route .r-fill{animation:lineFill 3s linear calc(.8s + var(--late,0ms)) both}
+.slide.active .route .stn.pass{animation:stationPass .3s ease both;animation-delay:calc(var(--sd,0ms) + var(--late,0ms))}
+/* pairs: situation -> result, with an arrow between */
+.pairs .row{display:grid;grid-template-columns:450px 70px 1fr;align-items:center;padding:34px 0;border-top:2px solid var(--line)}
+.pairs .row:last-child{border-bottom:2px solid var(--line)}
+.pairs .hdr{padding:0 0 16px;border:0;font-size:32px;font-weight:600;color:var(--muted)}
+.pairs .a{font-family:var(--display);font-size:46px;font-weight:600;line-height:1.15}
+.pairs .b{font-size:38px;line-height:1.25}
+.pairs svg{width:56px;height:28px}
+.pairs svg path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+/* checklist: ticks set themselves at data-check-at, also clickable. Checkbox after "Stroke Checkbox" by Andrew Manzyk (uiverse.io, MIT) */
+.checklist{padding:44px 52px 40px;background:var(--bg-deep);border:2px solid var(--line2);border-radius:4px}
+.checklist h3{margin:0 0 26px;font-family:var(--display);font-size:40px;font-weight:600}
+.checklist ul{list-style:none;padding:0}
+.checklist li{padding:13px 0;border-top:2px solid var(--line)}
+.checklist label{display:block;position:relative;cursor:pointer;font-size:36px}
+.checklist input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.checklist .mark{display:flex;align-items:center;gap:24px;opacity:.6;transition:opacity .25s ease}
+.checklist input:checked ~ .mark{opacity:1}
+.checklist svg{width:40px;height:40px;flex:0 0 40px;color:var(--accent);overflow:visible}
+.checklist svg rect{stroke-dasharray:88 0;stroke-dashoffset:73;transition:stroke-dasharray .22s ease}
+.checklist input:checked ~ .mark svg rect{stroke-dasharray:80 18}
+.checklist svg polyline{stroke-dasharray:0 30;stroke-dashoffset:1;transition:stroke-dasharray .32s ease}
+.checklist input:checked ~ .mark svg polyline{stroke-dasharray:30 30}
+.sources{position:absolute;left:120px;top:235px;width:1680px;display:grid;grid-template-columns:330px 1fr;gap:15px 40px;font-size:26px;line-height:1.36}
+.sources dt{font-weight:700;color:var(--accent)}
+.sources dd{margin:0}
+.sources dd span{color:var(--muted)}
+
+/* ---------- 3D stage (three.js) with labels ---------- */
+.three{position:absolute;cursor:grab}
+.three .three-snap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.three.three-active .three-snap{opacity:0}
+.l3{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .45s ease}
+.l3 .in{position:absolute;white-space:nowrap;transform:translate(-50%,-100%);padding-bottom:16px;text-align:center}
+.l3 .in::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:12px;background:var(--line2)}
+.l3.left .in{transform:translate(-100%,-50%);padding:0 22px 0 0;text-align:right}
+.l3.right .in{transform:translate(0,-50%);padding:0 0 0 22px;text-align:left}
+.l3.left .in::after,.l3.right .in::after{left:auto;right:0;bottom:50%;width:14px;height:2px}
+.l3.right .in::after{right:auto;left:0}
+.l3 b{display:block;font-family:var(--display);font-size:30px;font-weight:600}
+.l3 span{display:block;font-size:24px;color:var(--muted);margin-top:2px}
+
+/* ---------- Text effects ---------- */
+.dw{white-space:nowrap}
+.dc{display:inline-block;text-align:center}
+.dc.scr{color:var(--accent-l);opacity:.7}
+.pxtext{position:relative;transition:color .6s ease}
+.pxt-run{color:transparent!important}
+.pxt-layer{position:absolute;pointer-events:none}
+
+/* ---------- Progress, controls, overlays ---------- */
+.progress{position:absolute;left:0;bottom:0;width:1920px;height:6px;background:color-mix(in srgb,var(--text) 6%,transparent);z-index:20;pointer-events:none;transition:opacity .5s ease}
+.progress i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.ui{position:fixed;right:18px;top:18px;display:flex;gap:8px;z-index:40;opacity:0;transition:opacity .3s;pointer-events:none}
+body.ui-visible .ui{opacity:1;pointer-events:auto}
+.ui button{width:52px;height:52px;border-radius:8px;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg2) 92%,transparent);cursor:pointer;display:grid;place-items:center;font-size:22px;font-weight:600}
+.ui button:hover{border-color:var(--accent)}
+.ui svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+body:not(.ui-visible) .viewport{cursor:none}
+.strip{position:fixed;left:0;right:0;bottom:0;z-index:42;background:var(--bg-deep);border-top:1px solid var(--line2);padding:16px 0 12px;
+  transform:translateY(105%);visibility:hidden;transition:transform .32s var(--ease),visibility 0s linear .32s}
+.strip.open{transform:none;visibility:visible;transition:transform .32s var(--ease),visibility 0s}
+.strip-row{display:flex;gap:14px;overflow-x:auto;padding:4px 22px 12px;scrollbar-width:none}
+.strip-row::-webkit-scrollbar{display:none}
+.strip button{flex:none;width:clamp(150px,13.2vw,250px);padding:0;background:none;border:0;text-align:left;cursor:pointer;color:var(--muted)}
+.strip .pic{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--bg);outline:1px solid var(--line2);transition:outline-color .15s ease}
+.strip .pic img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.strip button:hover .pic{outline:2px solid var(--muted)}
+.strip button.now .pic{outline:3px solid var(--accent)}
+.strip button:focus-visible{outline:none}
+.strip button:focus-visible .pic{outline:3px solid var(--text)}
+.strip .cap{display:flex;gap:8px;margin-top:8px;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden}
+.strip .cap b{font-family:var(--mono);font-weight:500;color:var(--dim)}
+.strip .cap span{overflow:hidden;text-overflow:ellipsis}
+.strip button.now .cap,.strip button:hover .cap{color:var(--text)}
+.strip-bar{position:relative;height:14px;margin:0 22px;cursor:pointer;touch-action:none}
+.strip-bar::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line2)}
+.strip-bar i{position:absolute;top:4px;height:6px;left:0;background:var(--accent);border-radius:3px}
+.strip-bar:hover i{background:var(--accent-l)}
+.notes-panel{position:fixed;left:0;right:0;bottom:0;height:34vh;background:var(--bg-deep);border-top:2px solid var(--accent-d);z-index:30;
+  padding:2.2vh 3vw;overflow:auto;display:none;font-size:clamp(16px,2.3vh,26px);line-height:1.5}
+body.notes-open .notes-panel{display:block}
+.notes-panel h4{margin:0 0 .6em;font-size:.8em;color:var(--accent);font-weight:600}
+.notes-panel p{margin:0 0 .7em;max-width:70em}
+.notes-panel b,.pv-notes b{color:var(--accent-l);font-weight:600}
+.reserve{font-size:.82em;opacity:.62;border-top:1px solid var(--line);padding-top:.6em;margin-top:1em!important}
+.overlay{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:color-mix(in srgb,var(--bg-deep) 86%,transparent)}
+.overlay.open{display:grid}
+.help-box{background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:28px 36px;font-size:18px;line-height:1.5;min-width:440px}
+.help-box h4{margin:0 0 14px;font-size:20px}
+.help-box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px}
+.help-box dt{font-family:var(--mono);color:var(--accent-l)}
+.help-box dd{color:var(--muted)}
+.help-box p{margin:16px 0 0;color:var(--dim);font-size:15px;max-width:30em}
+.blackout{position:fixed;inset:0;background:#000;z-index:60;display:none}
+.blackout.on{display:block}
+.toast{position:fixed;left:18px;bottom:18px;z-index:45;background:color-mix(in srgb,var(--bg2) 95%,transparent);border:1px solid var(--line2);border-radius:8px;
+  padding:10px 16px;font-size:15px;color:var(--muted);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;pointer-events:none;max-width:70vw}
+.toast.show{opacity:1;transform:none}
+.toast kbd{font-family:var(--mono);color:var(--accent-l)}
+.cards{display:none}
+
+/* ---------- Presenter view (?view=presenter) ---------- */
+body.presenter .viewport{visibility:hidden}
+body.presenter .ui,body.presenter .toast,body.presenter .notes-panel{display:none!important}
+.pv{position:fixed;inset:0;display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr;gap:18px;padding:18px;background:var(--bg-deep);font-size:16px}
+.pv-label{color:var(--muted);font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px}
+.pv-label b{color:var(--text)}
+.pv-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line2);border-radius:6px;background:var(--bg)}
+.pv-frame .pv-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.pv-frame .slide{opacity:1;visibility:visible}
+.pv-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pv-timer{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.pv-time{font:600 46px/1 var(--mono)}
+.pv-time.over{color:var(--warn)}
+.pv-sub{color:var(--muted);margin-top:6px}
+.pv-bar{height:6px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden}
+.pv-bar i{display:block;height:100%;width:0;background:var(--accent)}
+.pv-row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.pv-row button{background:var(--bg3);border:1px solid var(--line2);border-radius:6px;padding:7px 12px;cursor:pointer}
+.pv-row button:hover{border-color:var(--accent)}
+.pv-clock{margin-left:auto;font-family:var(--mono);color:var(--muted)}
+.pv-status{font-size:14px;color:var(--dim)}
+.pv-status.ok{color:var(--accent-l)}
+.pv-notes{grid-column:1 / -1;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:18px 24px;overflow:auto;font-size:clamp(17px,2.6vh,28px);line-height:1.5;min-height:0}
+.pv-notes ul{margin:0 0 .8em;padding-left:1.1em;color:var(--accent-l);font-weight:600}
+.pv-notes p{margin:0 0 .7em;max-width:62em}
+
+@media (prefers-reduced-motion: reduce){
+  [data-anim]{transform:none;transition:opacity .2s;transition-delay:0s}
+  .progress i{transition:none}
+  .slide.active [data-late],.slide.active .pixel-icon rect,.slide.active .route *{animation:none!important}
+}
+
+/* ---------- Print: one slide per page (Ctrl+P) and index cards (key K) ---------- */
+@page slides{size:297mm 167.06mm;margin:0}
+@page cards{size:A4 landscape;margin:0}
+@media print{
+  html,body{height:auto;overflow:visible;background:var(--bg)}
+  *{transition:none!important;animation:none!important}
+  .ui,.notes-panel,.overlay,.toast,.blackout,.progress,.pv,.pxfade,.cloud,.loader,.strip{display:none!important}
+  .viewport{position:static;overflow:visible}
+  .stage{position:static;transform:none!important;width:auto;height:auto}
+  .slide{position:relative;inset:auto;width:1920px;height:1080px;opacity:1!important;visibility:visible!important;zoom:.58464;
+    page:slides;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide:last-of-type{break-after:auto}
+  [data-anim],[data-at]{opacity:1!important;transform:none!important}
+  .pxt-run{color:inherit!important}
+  .pxt-layer,.three canvas,.l3,.relief canvas{display:none!important}
+  .three .three-snap,.folio,.relief .relief-photo{opacity:1!important}
+  body.print-cards{background:#fff}
+  body.print-cards .viewport{display:none!important}
+  body.print-cards .cards{display:block}
+  .card-sheet{page:cards;width:297mm;height:210mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;break-after:page;background:#fff;color:#111}
+  .card-sheet:last-child{break-after:auto}
+  .card{border:.3mm dashed #9a9a9a;padding:10mm 11mm 8mm;font:13pt/1.38 "Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+  .card header{display:flex;gap:4mm;align-items:baseline;border-bottom:.5mm solid #444;padding-bottom:2mm;margin-bottom:4mm;font-size:11pt;color:#444}
+  .card header span{flex:1;font-weight:700;font-size:15pt;color:#111}
+  .card ul{margin:0;padding-left:5mm}
+  .card li{margin:0 0 2.4mm}
+  .card footer{margin-top:auto;font-size:10pt;color:#555}
+}
